@@ -33,3 +33,21 @@ Telefonga oʻrnatiladigan ilova (PWA): **https://ibotovdavron.github.io/ok/app/*
 - Rasmlar faqat telefonda qayta ishlanadi, serverga yuborilmaydi; birinchi ishlatishdan keyin internetsiz ishlaydi
 
 Oʻrnatish: telefonda havolani Chrome'da oching → menyu → **“Bosh ekranga qoʻshish”** / **“Ilovani oʻrnatish”**.
+
+## Qoʻlimda nima? va Foydali boʻlimi
+
+- **Qoʻlimda nima?** — dori qutisidagi yozuv (OCR) 50 ta dorilik roʻyxat bilan solishtiriladi; topilsa tarkibi, vazifasi, ehtiyot choralari va yaroqlilik muddati aytiladi. Dori boʻlmasa — buyum nomi, rangi va vazifasi.
+- **Foydali** — soat va sana, yorugʻlik, maslahatlar, shoshilinch qoʻngʻiroqlar, dorilar va buyumlar maʼlumotnomasi.
+- Maʼlumotlar: `app/data/info.json`, ovozlar: `app/audio/info/`, tanish mantigʻi: `app/info.js`. Testlar: `node --test tests/info.test.js`.
+- Dori matnlari umumiy maʼlumot; ommaviy ishlatishdan oldin shifokor yoki farmatsevt tekshirishi kerak.
+
+## Dizayn tizimi
+
+Ilova yagona dizayn tizimi ustida qurilgan:
+
+- `app/styles/tokens.css` — ranglar (Tun, Kun, Yuqori kontrast mavzulari), shriftlar, masofa, burchak, soya, harakat tokenlari
+- `app/styles/components.css` — tugma, karta, roʻyxat, kalit, segmentli tanlov, surilgich, chip, banner, boʻsh holat, skelet, tab panel, pastki varaq, bildirishnoma
+- `app/icons/sprite.svg` — yagona ikonka toʻplami
+- `app/design-system.html` — jonli qoʻllanma (ilovada: Sozlamalar → Dizayn tizimi)
+
+Claude Code uchun professional skill toʻplami `.claude/skills/` papkasida.
