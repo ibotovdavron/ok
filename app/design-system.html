@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dizayn tizimi — KoʻzMadad</title>
+  <meta name="theme-color" content="#09080d">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <style>
+    .ds { max-width: 1040px; margin: 0 auto; padding: 0 var(--gutter) var(--sp-10); }
+    .ds-head { padding: var(--sp-9) 0 var(--sp-7); display: grid; gap: var(--sp-3); }
+    .ds-head .t-display { font-size: clamp(2rem, 6vw, 3.2rem); }
+    .ds-bar { position: sticky; top: 0; z-index: 5; display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; padding: var(--sp-3) var(--gutter); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .ds-bar .segmented { width: min(420px, 100%); }
+    .ds-sec { padding-top: var(--sp-9); }
+    .ds-sec > h2 { font-size: var(--fs-2xl); margin-bottom: var(--sp-2); }
+    .ds-sec > p { color: var(--text-muted); max-width: 60ch; margin-bottom: var(--sp-6); }
+    .grid { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .grid-wide { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .swatch { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); background: var(--surface-1); }
+    .swatch-chip { height: 72px; border-bottom: 1px solid var(--border); }
+    .swatch-meta { padding: var(--sp-2) var(--sp-3); font-size: var(--fs-xs); }
+    .swatch-meta b { display: block; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--text); }
+    .swatch-meta code { color: var(--text-subtle); font-family: var(--font-mono); }
+    .type-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--sp-4); align-items: baseline; padding: var(--sp-4) 0; border-bottom: 1px solid var(--border); }
+    .type-row code { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-subtle); }
+    .space-row { display: flex; align-items: center; gap: var(--sp-4); padding: 6px 0; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+    .space-bar { height: 12px; border-radius: 3px; background: var(--brand-fill); }
+    .demo { padding: var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+    .demo-col { flex-direction: column; align-items: stretch; }
+    .label { font-size: var(--fs-xs); color: var(--text-subtle); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; width: 100%; }
+    .icon-cell { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); padding: var(--sp-4) var(--sp-2); border-radius: var(--r-md); background: var(--surface-1); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); }
+    .icon-cell .icon { width: 28px; height: 28px; color: var(--text); }
+    .radius-box { height: 72px; background: var(--brand-soft); border: 1.5px solid var(--brand); }
+    .shadow-box { height: 88px; border-radius: var(--r-lg); background: var(--surface-1); display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); }
+    .motion-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--brand-fill); }
+    .motion-track { position: relative; height: 40px; border-radius: var(--r-full); background: var(--surface-2); padding: 6px; }
+    .motion-track.play .motion-dot { transform: translateX(calc(100% * 8)); }
+    .principles { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .principle { padding: var(--sp-5); }
+    .principle .icon { color: var(--brand); width: 28px; height: 28px; margin-bottom: var(--sp-3); }
+    .principle h3 { font-size: var(--fs-md); margin-bottom: 4px; letter-spacing: 0; }
+    .principle p { font-size: var(--fs-sm); color: var(--text-muted); }
+    @media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+  <script>
+    try { var s = JSON.parse(localStorage.getItem("kz-settings") || "{}"); if (s.theme && s.theme !== "system") document.documentElement.setAttribute("data-theme", s.theme); } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="ds-bar">
+    <a class="btn btn-ghost btn-sm" href="./#/settings"><svg class="icon"><use href="icons/sprite.svg#i-back"/></svg><span>Ilovaga qaytish</span></a>
+    <span style="flex:1"></span>
+    <div class="segmented" role="radiogroup" aria-label="Mavzuni koʻrish">
+      <input type="radio" name="dsth" id="d-dark" value="dark"><label for="d-dark">Tun</label>
+      <input type="radio" name="dsth" id="d-light" value="light"><label for="d-light">Kun</label>
+      <input type="radio" name="dsth" id="d-contrast" value="contrast"><label for="d-contrast">Kontrast</label>
+    </div>
+  </div>
+
+  <main class="ds">
+    <header class="ds-head">
+      <p class="t-overline">KoʻzMadad · Dizayn tizimi 2.0</p>
+      <h1 class="t-display">Tungi yoʻlboshchi</h1>
+      <p class="t-body-lg t-muted" style="max-width:56ch">Tinch, chuqur fon ustida yorqin signal ranglari. Har bir element avval quloq va barmoq uchun, soʻng koʻz uchun loyihalangan. Barcha qiymatlar <code>styles/tokens.css</code> da, komponentlar <code>styles/components.css</code> da.</p>
+    </header>
+
+    <section class="ds-sec" aria-labelledby="s-principles">
+      <h2 id="s-principles">Tamoyillar</h2>
+      <p>Har bir qaror shu toʻrt tamoyilga tayanadi.</p>
+      <div class="principles">
+        <article class="card principle"><svg class="icon"><use href="icons/sprite.svg#i-volume"/></svg><h3>Avval ovoz</h3><p>Har bir amal ovoz va tebranish bilan tasdiqlanadi. Ekran — qoʻshimcha.</p></article>
+        <article class="card principle"><svg class="icon"><use href="icons/sprite.svg#i-grid"/></svg><h3>Katta maqsadlar</h3><p>Bosiladigan joy kamida 48 px, asosiy amallar 92–128 px.</p></article>
+        <article class="card principle"><svg class="icon"><use href="icons/sprite.svg#i-contrast"/></svg><h3>Kontrast — tanlov</h3><p>Uch mavzu: Tun, Kun va zaif koʻruvchilar uchun Yuqori kontrast.</p></article>
+        <article class="card principle"><svg class="icon"><use href="icons/sprite.svg#i-shield"/></svg><h3>Halol holatlar</h3><p>Yuklanish, boʻsh, xato va ruxsat holatlari doim aniq aytiladi.</p></article>
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-color">
+      <h2 id="s-color">Rang</h2>
+      <p>Komponentlar faqat semantik tokenlardan foydalanadi — mavzu almashsa, hammasi oʻzi moslashadi.</p>
+      <div class="grid" id="swatches"></div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-type">
+      <h2 id="s-type">Tipografiya</h2>
+      <p>Tizim shrifti (SF Pro / Segoe UI / Roboto) — tez yuklanadi, oʻzbek harflarini toʻliq qoʻllaydi. Oʻlchamlar foydalanuvchi sozlamasiga koʻra 1×, 1.15× yoki 1.3× kattalashadi.</p>
+      <div>
+        <div class="type-row"><code>display · 38</code><span class="t-display">Mustaqil boʻling</span></div>
+        <div class="type-row"><code>title · 30</code><span class="t-title">Yoʻlda yordam</span></div>
+        <div class="type-row"><code>heading · 24</code><span class="t-heading">Soʻnggi natija</span></div>
+        <div class="type-row"><code>body-lg · 20</code><span class="t-body-lg">Odam roʻparangizda, taxminan 2 metr.</span></div>
+        <div class="type-row"><code>body · 17</code><span class="t-body">Kitob, xat yoki dori qutisini 20–40 sm masofada tuting.</span></div>
+        <div class="type-row"><code>caption · 15</code><span class="t-caption">Faqat shu telefonda saqlanadi</span></div>
+        <div class="type-row"><code>overline · 13</code><span class="t-overline">Ovoz va sezgi</span></div>
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-space">
+      <h2 id="s-space">Masofa, shakl, soya</h2>
+      <p>4 px asosidagi shkala. Burchaklar: kichik elementlar 10–14 px, kartalar 20 px, asosiy tugmalar 28 px.</p>
+      <div class="grid grid-wide">
+        <div class="card card-pad" id="spaces"></div>
+        <div class="card card-pad">
+          <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+            <div><div class="radius-box" style="border-radius:var(--r-sm)"></div><p class="t-micro" style="margin-top:6px">r-sm · 10</p></div>
+            <div><div class="radius-box" style="border-radius:var(--r-lg)"></div><p class="t-micro" style="margin-top:6px">r-lg · 20</p></div>
+            <div><div class="radius-box" style="border-radius:var(--r-xl)"></div><p class="t-micro" style="margin-top:6px">r-xl · 28</p></div>
+          </div>
+          <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:var(--sp-5)">
+            <div class="shadow-box" style="box-shadow:var(--shadow-1)">shadow-1</div>
+            <div class="shadow-box" style="box-shadow:var(--shadow-2)">shadow-2</div>
+            <div class="shadow-box" style="box-shadow:var(--shadow-3)">shadow-3</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-motion">
+      <h2 id="s-motion">Harakat</h2>
+      <p>Qisqa va maqsadli: 120 ms bosish, 200 ms holat, 320 ms oʻtish. “Harakatni kamaytirish” yoqilgan boʻlsa, animatsiyalar oʻchadi.</p>
+      <div class="card card-pad demo-col" style="display:grid;gap:var(--sp-4)">
+        <div class="motion-track" data-ease="var(--ease-out)"><div class="motion-dot"></div></div>
+        <div class="motion-track" data-ease="var(--ease-spring)"><div class="motion-dot"></div></div>
+        <div style="display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap">
+          <button class="btn btn-secondary" id="motion-play"><svg class="icon"><use href="icons/sprite.svg#i-play"/></svg><span>Ijro etish</span></button>
+          <span class="t-caption">Yuqori: ease-out · Pastki: ease-spring</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-icons">
+      <h2 id="s-icons">Ikonkalar</h2>
+      <p>Bitta toʻplam: 24×24, chiziq 1.75, yumaloq uchlar. Rangni <code>currentColor</code> dan oladi. Fayl: <code>icons/sprite.svg</code>.</p>
+      <div class="grid" id="icons" style="grid-template-columns:repeat(auto-fill,minmax(104px,1fr))"></div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-buttons">
+      <h2 id="s-buttons">Tugmalar</h2>
+      <p>Variantlar va holatlar. Yuklanish holati matnni yashirib, aylanma koʻrsatadi va qayta bosishni toʻsadi.</p>
+      <div class="card">
+        <div class="demo">
+          <span class="label">Variantlar</span>
+          <button class="btn btn-primary">Asosiy</button>
+          <button class="btn btn-secondary">Ikkilamchi</button>
+          <button class="btn btn-ghost">Shaffof</button>
+          <button class="btn btn-danger">Xavfli</button>
+          <button class="btn btn-danger-solid">Oʻchirish</button>
+        </div>
+        <div class="demo">
+          <span class="label">Oʻlcham va holat</span>
+          <button class="btn btn-primary btn-sm"><svg class="icon"><use href="icons/sprite.svg#i-check"/></svg><span>Kichik</span></button>
+          <button class="btn btn-primary btn-lg">Katta</button>
+          <button class="btn btn-secondary" disabled title="Oʻchirilgan holat namunasi">Oʻchirilgan</button>
+          <button class="btn btn-primary" id="demo-load"><span>Bosib koʻring</span></button>
+          <button class="icon-btn icon-btn-filled" aria-label="Ikonkali tugma namunasi" id="demo-icon"><svg class="icon"><use href="icons/sprite.svg#i-replay"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-forms">
+      <h2 id="s-forms">Tanlov elementlari</h2>
+      <p>Kalit, segmentli tanlov va surilgich — barchasi haqiqiy <code>input</code> elementlari, klaviatura va ekran oʻquvchi bilan ishlaydi.</p>
+      <div class="grid grid-wide">
+        <ul class="list">
+          <li><label class="list-item" for="dz1"><span class="list-icon tone-signal"><svg class="icon"><use href="icons/sprite.svg#i-vibrate"/></svg></span><span class="list-body"><span class="list-title">Tebranish</span></span><input class="switch" type="checkbox" role="switch" id="dz1" checked></label></li>
+          <li><label class="list-item" for="dz2"><span class="list-icon"><svg class="icon"><use href="icons/sprite.svg#i-sparkle"/></svg></span><span class="list-body"><span class="list-title">Oʻchirilgan kalit</span><span class="list-sub" style="display:block">Ruxsat yoʻq holati</span></span><input class="switch" type="checkbox" role="switch" id="dz2" disabled></label></li>
+        </ul>
+        <div class="card card-pad" style="display:grid;gap:var(--sp-4)">
+          <div class="segmented" role="radiogroup" aria-label="Namuna">
+            <input type="radio" name="dzs" id="dzs1" checked><label for="dzs1">Hammasi</label>
+            <input type="radio" name="dzs" id="dzs2"><label for="dzs2">Matn</label>
+            <input type="radio" name="dzs" id="dzs3"><label for="dzs3">Buyum</label>
+          </div>
+          <div><input class="slider" type="range" min="0" max="100" value="40" id="dz-slider" aria-label="Surilgich namunasi"><div class="slider-scale"><span>0</span><span>100</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-feedback">
+      <h2 id="s-feedback">Xabarlar va holatlar</h2>
+      <p>Banner — sahifa ichidagi doimiy xabar; bildirishnoma — vaqtinchalik tasdiq; chip — qisqa holat.</p>
+      <div class="grid grid-wide">
+        <div style="display:grid;gap:var(--sp-3)">
+          <div class="banner banner-info"><svg class="icon"><use href="icons/sprite.svg#i-info"/></svg><div><p class="banner-title">Maʼlumot</p><p class="banner-text">Modellar bir marta yuklab olinadi.</p></div></div>
+          <div class="banner banner-success"><svg class="icon"><use href="icons/sprite.svg#i-check-circle"/></svg><div><p class="banner-title">Tayyor</p><p class="banner-text">Internetsiz ishlaydi.</p></div></div>
+          <div class="banner banner-signal"><svg class="icon"><use href="icons/sprite.svg#i-alert"/></svg><div><p class="banner-title">Diqqat</p><p class="banner-text">Ilova hassani almashtirmaydi.</p></div></div>
+          <div class="banner banner-danger"><svg class="icon"><use href="icons/sprite.svg#i-camera-off"/></svg><div><p class="banner-title">Kameraga ruxsat yoʻq</p><p class="banner-text">Brauzer sozlamalarida ruxsat bering.</p><div class="banner-actions"><button class="btn btn-secondary btn-sm" id="demo-retry">Qayta urinish</button></div></div></div>
+        </div>
+        <div class="card card-pad" style="display:grid;gap:var(--sp-4);align-content:start">
+          <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap">
+            <span class="chip">Neytral</span><span class="chip chip-brand">Brend</span><span class="chip chip-success chip-dot">Tayyor</span><span class="chip chip-signal chip-dot">Oflayn</span><span class="chip chip-danger">Xato</span>
+          </div>
+          <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap">
+            <button class="btn btn-secondary btn-sm" data-toast="success">Muvaffaqiyat</button>
+            <button class="btn btn-secondary btn-sm" data-toast="info">Maʼlumot</button>
+            <button class="btn btn-secondary btn-sm" data-toast="danger">Xato</button>
+          </div>
+          <div><p class="t-micro" style="margin-bottom:6px">Jarayon</p><div class="progress"><span style="--value:62%"></span></div></div>
+          <div><p class="t-micro" style="margin-bottom:6px">Noaniq jarayon</p><div class="progress progress-indeterminate"><span></span></div></div>
+          <div style="display:flex;gap:var(--sp-4);align-items:center"><div class="spinner"></div><div class="spinner spinner-lg"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-states">
+      <h2 id="s-states">Boʻsh va yuklanish holatlari</h2>
+      <p>Boʻsh holat har doim keyingi qadamni taklif qiladi. Skelet — kontent shaklini oldindan koʻrsatadi.</p>
+      <div class="grid grid-wide">
+        <div class="card">
+          <div class="empty">
+            <div class="empty-art"><svg class="icon"><use href="icons/sprite.svg#i-history"/></svg></div>
+            <p class="empty-title">Hali hech narsa yoʻq</p>
+            <p class="empty-text">Oʻqilgan matnlar shu yerda saqlanadi.</p>
+            <a class="btn btn-primary" href="./"><span>Ilovani ochish</span></a>
+          </div>
+        </div>
+        <div class="card card-pad">
+          <div style="display:flex;gap:var(--sp-3);align-items:center"><div class="skeleton" style="width:44px;height:44px;border-radius:var(--r-md)"></div><div style="flex:1"><div class="skeleton skeleton-line" style="width:60%"></div><div class="skeleton skeleton-line" style="width:35%"></div></div></div>
+          <div class="skeleton skeleton-line" style="margin-top:var(--sp-5)"></div>
+          <div class="skeleton skeleton-line" style="width:88%"></div>
+          <div class="skeleton skeleton-line" style="width:72%"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-region" id="toasts" aria-live="polite" style="bottom:var(--sp-6)"></div>
+
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.querySelectorAll('input[name="dsth"]').forEach(function (r) {
+      r.checked = r.value === cur;
+      r.addEventListener("change", function () { root.setAttribute("data-theme", r.value); paintSwatches(); });
+    });
+
+    var TOKENS = [["bg","Fon"],["surface-1","Sirt 1"],["surface-2","Sirt 2"],["surface-3","Sirt 3"],["text","Matn"],["text-muted","Ikkinchi matn"],["brand","Brend"],["brand-fill","Brend toʻla"],["signal","Signal"],["success","Muvaffaqiyat"],["danger","Xavf"],["info","Maʼlumot"],["focus-ring","Fokus"],["border-strong","Chegara"]];
+    var sw = document.getElementById("swatches");
+    function paintSwatches() {
+      var cs = getComputedStyle(root);
+      sw.innerHTML = TOKENS.map(function (t) {
+        var v = cs.getPropertyValue("--" + t[0]).trim();
+        return '<div class="swatch"><div class="swatch-chip" style="background:var(--' + t[0] + ')"></div><div class="swatch-meta"><b>' + t[1] + '</b><code>--' + t[0] + '</code><br><code>' + v + '</code></div></div>';
+      }).join("");
+    }
+    paintSwatches();
+
+    document.getElementById("spaces").innerHTML = [1,2,3,4,5,6,7,8,9,10].map(function (n) {
+      var v = getComputedStyle(root).getPropertyValue("--sp-" + n).trim();
+      return '<div class="space-row"><span style="width:56px">sp-' + n + '</span><span class="space-bar" style="width:' + v + '"></span><span>' + v + '</span></div>';
+    }).join("");
+
+    // Ikonkalar roʻyxati sprite.svg faylidan olinadi
+    fetch("icons/sprite.svg").then(function (r) { return r.text(); }).then(function (t) {
+      var ids = (t.match(/id="(i-[a-z-]+)"/g) || []).map(function (m) { return m.slice(4, -1); });
+      document.getElementById("icons").innerHTML = ids.map(function (id) {
+        return '<div class="icon-cell"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#' + id + '"/></svg>' + id.slice(2) + '</div>';
+      }).join("");
+    }).catch(function () { document.getElementById("icons").innerHTML = '<p class="t-caption">Ikonkalarni yuklab boʻlmadi.</p>'; });
+
+    document.querySelectorAll(".motion-track").forEach(function (t) {
+      t.querySelector(".motion-dot").style.transition = "transform 700ms " + t.getAttribute("data-ease");
+    });
+    document.getElementById("motion-play").addEventListener("click", function () {
+      document.querySelectorAll(".motion-track").forEach(function (t) { t.classList.toggle("play"); });
+    });
+
+    var region = document.getElementById("toasts");
+    function toast(text, tone) {
+      var el = document.createElement("div"); el.className = "toast toast-" + tone; el.setAttribute("role", "status");
+      var ic = tone === "success" ? "i-check-circle" : tone === "danger" ? "i-alert" : "i-info";
+      el.innerHTML = '<svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#' + ic + '"/></svg><span></span>';
+      el.querySelector("span").textContent = text;
+      region.appendChild(el);
+      setTimeout(function () { el.classList.add("is-leaving"); setTimeout(function () { el.remove(); }, 220); }, 2600);
+    }
+    var MSG = { success: "Saqlandi", info: "Modellar yuklanmoqda", danger: "Internet yoʻq" };
+    document.querySelectorAll("[data-toast]").forEach(function (b) { b.addEventListener("click", function () { toast(MSG[b.dataset.toast], b.dataset.toast); }); });
+    var load = document.getElementById("demo-load");
+    load.addEventListener("click", function () { load.setAttribute("data-loading", "true"); setTimeout(function () { load.removeAttribute("data-loading"); toast("Bajarildi", "success"); }, 1400); });
+    document.getElementById("demo-icon").addEventListener("click", function () { toast("Qayta eshitish", "info"); });
+    document.getElementById("demo-retry").addEventListener("click", function () { toast("Bu namuna — haqiqiy soʻrov ilovada", "info"); });
+    var sl = document.getElementById("dz-slider");
+    function paintSl() { sl.style.setProperty("--pct", sl.value + "%"); }
+    sl.addEventListener("input", paintSl); paintSl();
+  })();
+  </script>
+</body>
+</html>

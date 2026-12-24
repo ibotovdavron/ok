@@ -33,3 +33,14 @@ Telefonga oʻrnatiladigan ilova (PWA): **https://ibotovdavron.github.io/ok/app/*
 - Rasmlar faqat telefonda qayta ishlanadi, serverga yuborilmaydi; birinchi ishlatishdan keyin internetsiz ishlaydi
 
 Oʻrnatish: telefonda havolani Chrome'da oching → menyu → **“Bosh ekranga qoʻshish”** / **“Ilovani oʻrnatish”**.
+
+## Dizayn tizimi
+
+Ilova yagona dizayn tizimi ustida qurilgan:
+
+- `app/styles/tokens.css` — ranglar (Tun, Kun, Yuqori kontrast mavzulari), shriftlar, masofa, burchak, soya, harakat tokenlari
+- `app/styles/components.css` — tugma, karta, roʻyxat, kalit, segmentli tanlov, surilgich, chip, banner, boʻsh holat, skelet, tab panel, pastki varaq, bildirishnoma
+- `app/icons/sprite.svg` — yagona ikonka toʻplami
+- `app/design-system.html` — jonli qoʻllanma (ilovada: Sozlamalar → Dizayn tizimi)
+
+Claude Code uchun professional skill toʻplami `.claude/skills/` papkasida.
