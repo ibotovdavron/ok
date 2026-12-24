@@ -1,0 +1,900 @@
+{
+ "meds": [
+  {
+   "id": "paracetamol",
+   "name": "Paratsetamol",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: paratsetamol. Isitmani tushiradi, bosh, tish va mushak ogʻrigʻini kamaytiradi. Ehtiyot boʻling: ortiqcha miqdori jigarga zarar qiladi. Shamollash kukunlarida ham paratsetamol bor, ularni birga ichmang.",
+   "aliases": [
+    "paracetamol",
+    "парацетамол",
+    "panadol",
+    "панадол",
+    "efferalgan",
+    "эффералган",
+    "paratsetamol"
+   ]
+  },
+  {
+   "id": "ibuprofen",
+   "name": "Ibuprofen",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: ibuprofen. Ogʻriq, isitma va yalligʻlanishni kamaytiradi. Ehtiyot boʻling: oshqozon yarasi, buyrak kasalligi yoki homiladorlikda shifokordan soʻramay ichmang.",
+   "aliases": [
+    "ibuprofen",
+    "ибупрофен",
+    "nurofen",
+    "нурофен",
+    "ibufen",
+    "ибуфен"
+   ]
+  },
+  {
+   "id": "aspirin",
+   "name": "Aspirin",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: atsetilsalitsil kislotasi. Ogʻriq va isitmani kamaytiradi, qonni suyultiradi. Ehtiyot boʻling: qon ketishini kuchaytirishi mumkin. Bolalarga shifokorsiz bermang, oshqozon yarasida ichmang.",
+   "aliases": [
+    "aspirin",
+    "аспирин",
+    "ацетилсалициловая",
+    "acetylsalicylic",
+    "atsetilsalitsil"
+   ]
+  },
+  {
+   "id": "kardiomagnil",
+   "name": "Kardiomagnil",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: oz miqdorda aspirin va magniy gidroksidi. Yurak va qon tomir kasalliklarida qon quyqasi paydo boʻlishining oldini oladi. Uni shifokor belgilaydi. Qon ketishi yoki oshqozon yarasi boʻlsa, xavfli.",
+   "aliases": [
+    "cardiomagnyl",
+    "кардиомагнил",
+    "kardiomagnil"
+   ],
+   "covers": [
+    "aspirin"
+   ]
+  },
+  {
+   "id": "citramon",
+   "name": "Sitramon",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: aspirin, paratsetamol va kofein. Asosan bosh ogʻrigʻida ishlatiladi. Ehtiyot boʻling: aspirin yoki paratsetamol bilan birga ichmang, chunki miqdori oshib ketadi. Bolalarga bermang.",
+   "aliases": [
+    "citramon",
+    "цитрамон",
+    "sitramon"
+   ],
+   "covers": [
+    "aspirin",
+    "paracetamol"
+   ]
+  },
+  {
+   "id": "analgin",
+   "name": "Analgin",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: metamizol natriy. Kuchli ogʻriq va isitmada ishlatiladi. Ehtiyot boʻling: kam hollarda qon tarkibiga va allergiyaga jiddiy taʼsir qiladi. Shifokorsiz uzoq vaqt ichmang.",
+   "aliases": [
+    "analgin",
+    "анальгин",
+    "metamizole",
+    "метамизол",
+    "baralgin",
+    "баралгин"
+   ]
+  },
+  {
+   "id": "noshpa",
+   "name": "No-shpa (drotaverin)",
+   "cat": "Oshqozon va ichak",
+   "text": "Tarkibi: drotaverin. Qorin, ichak va siydik yoʻllaridagi sanchiq va spazmni yumshatadi. Ehtiyot boʻling: qon bosimini tushirishi mumkin. Qorin ogʻrigʻi kuchli boʻlsa yoki oʻtmasa, shifokorga murojaat qiling.",
+   "aliases": [
+    "noshpa",
+    "ношпа",
+    "drotaverine",
+    "дротаверин",
+    "drotaverin"
+   ]
+  },
+  {
+   "id": "diklofenak",
+   "name": "Diklofenak",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: diklofenak. Boʻgʻim, bel va mushak ogʻrigʻida, yalligʻlanishda ishlatiladi. Tabletka, ukol va surtma shakli bor. Ehtiyot boʻling: oshqozon, yurak yoki buyrak kasalligi boʻlsa, avval shifokordan soʻrang.",
+   "aliases": [
+    "diclofenac",
+    "диклофенак",
+    "diklofenak",
+    "voltaren",
+    "вольтарен"
+   ]
+  },
+  {
+   "id": "ketorol",
+   "name": "Ketorolak",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: ketorolak. Kuchli ogʻriqni, masalan, tish yoki operatsiyadan keyingi ogʻriqni qisqa muddat bosadi. Ehtiyot boʻling: oshqozondan qon ketish xavfi bor. Uzoq ichilmaydi.",
+   "aliases": [
+    "ketorol",
+    "кеторол",
+    "ketorolac",
+    "кеторолак",
+    "ketanov",
+    "кетанов"
+   ]
+  },
+  {
+   "id": "nimesulid",
+   "name": "Nimesulid",
+   "cat": "Ogʻriq va isitma",
+   "text": "Tarkibi: nimesulid. Oʻtkir ogʻriq va yalligʻlanishda ishlatiladi. Ehtiyot boʻling: jigarga zarar qilishi mumkin. Bolalarga bermang, spirtli ichimlik bilan ichmang.",
+   "aliases": [
+    "nimesulide",
+    "нимесулид",
+    "nimesil",
+    "нимесил",
+    "найз",
+    "nimesulid"
+   ]
+  },
+  {
+   "id": "sovuq",
+   "name": "Shamollashga qarshi aralash dori",
+   "cat": "Shamollash va nafas",
+   "text": "Tarkibida odatda paratsetamol va burun bitishini kamaytiruvchi moddalar bor. Shamollash va gripp belgilarini yengillashtiradi. Ehtiyot boʻling: ustiga yana paratsetamol ichmang. Qon bosimi yuqori boʻlsa, shifokordan soʻrang.",
+   "aliases": [
+    "theraflu",
+    "терафлю",
+    "coldrex",
+    "колдрекс",
+    "fervex",
+    "фервекс",
+    "ринза",
+    "rinza"
+   ],
+   "covers": [
+    "paracetamol"
+   ]
+  },
+  {
+   "id": "amoksitsillin",
+   "name": "Amoksitsillin",
+   "cat": "Antibiotik",
+   "text": "Tarkibi: amoksitsillin. Bu antibiotik, bakteriyalar qoʻzgʻatgan kasalliklarni davolaydi. Virusli shamollashga foyda bermaydi. Ehtiyot boʻling: penitsillinga allergiya boʻlsa, mutlaqo ichmang. Faqat shifokor belgilaydi.",
+   "aliases": [
+    "amoxicillin",
+    "амоксициллин",
+    "flemoxin",
+    "флемоксин",
+    "amoksitsillin"
+   ]
+  },
+  {
+   "id": "amoksiklav",
+   "name": "Amoksiklav",
+   "cat": "Antibiotik",
+   "text": "Tarkibi: amoksitsillin va klavulan kislotasi. Bu kuchaytirilgan antibiotik. Faqat shifokor belgilaydi. Ehtiyot boʻling: penitsillinga allergiya boʻlsa, mutlaqo ichmang. Kursni oʻzboshimchalik bilan toʻxtatmang.",
+   "aliases": [
+    "amoxiclav",
+    "амоксиклав",
+    "augmentin",
+    "аугментин",
+    "amoksiklav",
+    "клавулановая"
+   ],
+   "covers": [
+    "amoksitsillin"
+   ]
+  },
+  {
+   "id": "azitromitsin",
+   "name": "Azitromitsin",
+   "cat": "Antibiotik",
+   "text": "Tarkibi: azitromitsin. Bu antibiotik, nafas yoʻllari va boshqa bakterial infeksiyalarda ishlatiladi. Faqat shifokor belgilaydi. Yurak ritmi buzilgan boʻlsa, shifokorga albatta ayting.",
+   "aliases": [
+    "azithromycin",
+    "азитромицин",
+    "sumamed",
+    "сумамед",
+    "azitromitsin"
+   ]
+  },
+  {
+   "id": "loratadin",
+   "name": "Loratadin",
+   "cat": "Allergiya",
+   "text": "Tarkibi: loratadin. Allergiyaga qarshi: aksirish, burun oqishi, koʻz qichishi va eshakemni yengillashtiradi. Odatda uyqu keltirmaydi. Jigar kasalligi boʻlsa, shifokordan soʻrang.",
+   "aliases": [
+    "loratadine",
+    "лоратадин",
+    "claritin",
+    "кларитин",
+    "loratadin"
+   ]
+  },
+  {
+   "id": "cetirizin",
+   "name": "Setirizin",
+   "cat": "Allergiya",
+   "text": "Tarkibi: setirizin. Allergiyaga qarshi: qichishish, aksirish va toshmani kamaytiradi. Ehtiyot boʻling: ayrim odamlarda uyqu keltiradi. Buyrak kasalligi boʻlsa, shifokordan soʻrang.",
+   "aliases": [
+    "cetirizine",
+    "цетиризин",
+    "цетрин",
+    "cetrin",
+    "zyrtec",
+    "зиртек",
+    "zodac",
+    "зодак",
+    "setirizin"
+   ]
+  },
+  {
+   "id": "suprastin",
+   "name": "Suprastin",
+   "cat": "Allergiya",
+   "text": "Tarkibi: xloropiramin. Allergiya, qichishish va eshakemda ishlatiladi. Ehtiyot boʻling: kuchli uyqu keltiradi, shuning uchun ichgandan keyin yolgʻiz koʻchaga chiqmaganingiz maʼqul.",
+   "aliases": [
+    "suprastin",
+    "супрастин",
+    "chloropyramine",
+    "хлоропирамин"
+   ]
+  },
+  {
+   "id": "omeprazol",
+   "name": "Omeprazol",
+   "cat": "Oshqozon va ichak",
+   "text": "Tarkibi: omeprazol. Oshqozon kislotasini kamaytiradi. Jigʻildon qaynashi, gastrit va oshqozon yarasida ishlatiladi. Kapsulani chaynamang. Shifokorsiz uzoq vaqt ichmang.",
+   "aliases": [
+    "omeprazole",
+    "омепразол",
+    "omez",
+    "омез",
+    "omeprazol"
+   ]
+  },
+  {
+   "id": "pankreatin",
+   "name": "Pankreatin",
+   "cat": "Oshqozon va ichak",
+   "text": "Tarkibi: hazm fermentlari. Ovqat hazmini yengillashtiradi, qorinda ogʻirlik va dam boʻlganda yordam beradi. Tabletkasi chaynalmaydi. Oʻtkir pankreatitda ichmang. Kuchli qorin ogʻrigʻida shifokorga murojaat qiling.",
+   "aliases": [
+    "pancreatin",
+    "панкреатин",
+    "mezim",
+    "мезим",
+    "creon",
+    "креон",
+    "pankreatin"
+   ]
+  },
+  {
+   "id": "smekta",
+   "name": "Smekta",
+   "cat": "Oshqozon va ichak",
+   "text": "Tarkibi: tabiiy gil, yaʼni smektit. Ich ketishida ishlatiladi, kukuni suvda eritiladi. Boshqa dorilarning taʼsirini susaytiradi, shuning uchun ular bilan bir vaqtda ichmang.",
+   "aliases": [
+    "smecta",
+    "смекта",
+    "smectite",
+    "смектит",
+    "smekta"
+   ]
+  },
+  {
+   "id": "komir",
+   "name": "Faollashtirilgan koʻmir",
+   "cat": "Oshqozon va ichak",
+   "text": "Tarkibi: faollashtirilgan koʻmir. Ichakdagi zararli moddalarni oʻziga shimib oladi. Najasni qora qiladi, bu odatiy hol. Boshqa dorilar bilan bir vaqtda ichmang. Zaharlanish kuchli boʻlsa, bir yuz uchga qoʻngʻiroq qiling.",
+   "aliases": [
+    "активированный",
+    "activated charcoal",
+    "faollashtirilgan"
+   ]
+  },
+  {
+   "id": "loperamid",
+   "name": "Loperamid",
+   "cat": "Oshqozon va ichak",
+   "text": "Tarkibi: loperamid. Ich ketishini toʻxtatadi. Ehtiyot boʻling: isitma yoki najasda qon boʻlsa, ichmang va shifokorga murojaat qiling. Kichik bolalarga bermang.",
+   "aliases": [
+    "loperamide",
+    "лоперамид",
+    "imodium",
+    "имодиум",
+    "loperamid"
+   ]
+  },
+  {
+   "id": "regidron",
+   "name": "Regidron",
+   "cat": "Oshqozon va ichak",
+   "text": "Tarkibi: tuzlar va glyukoza. Ich ketish yoki qusishda yoʻqotilgan suv va tuzlarni tiklaydi. Kukuni qutisida yozilgan miqdordagi suvda eritiladi. Qandli diabetda shifokordan soʻrang.",
+   "aliases": [
+    "regidron",
+    "регидрон",
+    "rehydron"
+   ]
+  },
+  {
+   "id": "ambroksol",
+   "name": "Ambroksol",
+   "cat": "Shamollash va nafas",
+   "text": "Tarkibi: ambroksol. Balgʻamni suyultirib, yoʻtalda uning chiqishini yengillashtiradi. Koʻproq iliq suv iching. Yoʻtalni bosadigan dorilar bilan birga ichmang.",
+   "aliases": [
+    "ambroxol",
+    "амброксол",
+    "lazolvan",
+    "лазолван",
+    "ambrobene",
+    "амбробене",
+    "ambroksol"
+   ]
+  },
+  {
+   "id": "mukaltin",
+   "name": "Mukaltin",
+   "cat": "Shamollash va nafas",
+   "text": "Tarkibi: gulxayri oʻsimligi ekstrakti. Quruq va qiyin yoʻtalda balgʻam koʻchishiga yordam beradi. Oshqozon yarasi boʻlsa, shifokordan soʻrang.",
+   "aliases": [
+    "mucaltin",
+    "мукалтин",
+    "mukaltin"
+   ]
+  },
+  {
+   "id": "enalapril",
+   "name": "Enalapril",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: enalapril. Yuqori qon bosimi va yurak yetishmovchiligida ishlatiladi. Quruq yoʻtal berishi mumkin. Homiladorlikda mumkin emas. Lab yoki yuz shishsa, darhol bir yuz uchga qoʻngʻiroq qiling.",
+   "aliases": [
+    "enalapril",
+    "эналаприл",
+    "энап",
+    "enap"
+   ]
+  },
+  {
+   "id": "kaptopril",
+   "name": "Kaptopril",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: kaptopril. Yuqori qon bosimini tushiradi. Ehtiyot boʻling: bosh aylanishi mumkin, shuning uchun ichgandan keyin oʻtirib turing. Homiladorlikda mumkin emas.",
+   "aliases": [
+    "captopril",
+    "каптоприл",
+    "capoten",
+    "капотен",
+    "kaptopril"
+   ]
+  },
+  {
+   "id": "losartan",
+   "name": "Lozartan",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: lozartan. Yuqori qon bosimida ishlatiladi. Oʻrningizdan sekin turing, bosh aylanishi mumkin. Homiladorlikda mumkin emas. Shifokorsiz toʻxtatmang.",
+   "aliases": [
+    "losartan",
+    "лозартан",
+    "lozap",
+    "лозап"
+   ]
+  },
+  {
+   "id": "amlodipin",
+   "name": "Amlodipin",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: amlodipin. Yuqori qon bosimi va yurak sanchigʻida ishlatiladi. Oyoq shishishi yoki bosh aylanishi mumkin. Shifokorsiz toʻxtatmang.",
+   "aliases": [
+    "amlodipine",
+    "амлодипин",
+    "norvasc",
+    "норваск",
+    "amlodipin"
+   ]
+  },
+  {
+   "id": "bisoprolol",
+   "name": "Bisoprolol",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: bisoprolol. Yurak urishini sekinlashtiradi va qon bosimini tushiradi. Ehtiyot boʻling: birdan toʻxtatish xavfli. Astma boʻlsa, shifokorga albatta ayting.",
+   "aliases": [
+    "bisoprolol",
+    "бисопролол",
+    "concor",
+    "конкор"
+   ]
+  },
+  {
+   "id": "furosemid",
+   "name": "Furosemid",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: furosemid. Siydik haydovchi dori, shish va qon bosimida ishlatiladi. Tanadan suv va kaliyni chiqaradi, shuning uchun faqat shifokor nazoratida ichiladi.",
+   "aliases": [
+    "furosemide",
+    "фуросемид",
+    "lasix",
+    "лазикс",
+    "furosemid"
+   ]
+  },
+  {
+   "id": "atorvastatin",
+   "name": "Atorvastatin",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: atorvastatin. Qondagi xolesterinni kamaytiradi, yurak va miyani himoya qiladi. Sababsiz mushak ogʻrigʻi paydo boʻlsa, shifokorga ayting. Homiladorlikda ichmang.",
+   "aliases": [
+    "atorvastatin",
+    "аторвастатин",
+    "liprimar",
+    "липримар"
+   ]
+  },
+  {
+   "id": "nitroglitserin",
+   "name": "Nitroglitserin",
+   "cat": "Yurak va bosim",
+   "text": "Tarkibi: nitroglitserin. Yurak sanchigʻida til ostiga qoʻyiladi yoki sepiladi. Albatta oʻtirib oling, chunki bosim tushib, bosh aylanadi. Koʻkrak ogʻrigʻi oʻtmasa, darhol bir yuz uchga qoʻngʻiroq qiling.",
+   "aliases": [
+    "nitroglycerin",
+    "нитроглицерин",
+    "nitrospray",
+    "нитроспрей"
+   ]
+  },
+  {
+   "id": "validol",
+   "name": "Validol",
+   "cat": "Tinchlantiruvchi",
+   "text": "Tarkibi: mentol eritmasi. Asabiylashganda va yengil bezovtalikda til ostiga qoʻyiladi. Bu yurak xurujini davolamaydi. Koʻkrakda kuchli ogʻriq boʻlsa, vaqt yoʻqotmay bir yuz uchga qoʻngʻiroq qiling.",
+   "aliases": [
+    "validol",
+    "валидол"
+   ]
+  },
+  {
+   "id": "korvalol",
+   "name": "Korvalol",
+   "cat": "Tinchlantiruvchi",
+   "text": "Tarkibida fenobarbital va yalpiz moyi bor. Tinchlantiradi. Ehtiyot boʻling: uyqu keltiradi va oʻrganib qolish mumkin. Spirtli ichimlik bilan ichmang. Ichgandan keyin yolgʻiz yoʻlga chiqmang.",
+   "aliases": [
+    "corvalol",
+    "корвалол",
+    "valocordin",
+    "валокордин"
+   ]
+  },
+  {
+   "id": "metformin",
+   "name": "Metformin",
+   "cat": "Qand va gormon",
+   "text": "Tarkibi: metformin. Ikkinchi turdagi qandli diabetda qondagi qandni kamaytiradi. Odatda ovqat bilan ichiladi. Buyrak kasalligi boʻlsa, shifokorga ayting.",
+   "aliases": [
+    "metformin",
+    "метформин",
+    "siofor",
+    "сиофор",
+    "glucophage",
+    "глюкофаж"
+   ]
+  },
+  {
+   "id": "insulin",
+   "name": "Insulin",
+   "cat": "Qand va gormon",
+   "text": "Bu qandli diabetda qondagi qandni tushiruvchi gormon, ukol qilinadi. Turlari juda koʻp, adashtirish xavfli. Har safar turini koʻradigan odam bilan tekshiring. Titroq, ter va holsizlik boʻlsa, qand tushib ketgan boʻlishi mumkin.",
+   "aliases": [
+    "insulin",
+    "инсулин"
+   ]
+  },
+  {
+   "id": "levotiroksin",
+   "name": "Levotiroksin",
+   "cat": "Qand va gormon",
+   "text": "Tarkibi: levotiroksin. Qalqonsimon bez gormoni yetishmaganda ishlatiladi. Odatda ertalab och qoringa ichiladi. Miqdorini faqat shifokor oʻzgartiradi. Ozish uchun ichish xavfli.",
+   "aliases": [
+    "levothyroxine",
+    "левотироксин",
+    "euthyrox",
+    "эутирокс"
+   ]
+  },
+  {
+   "id": "salbutamol",
+   "name": "Salbutamol",
+   "cat": "Shamollash va nafas",
+   "text": "Tarkibi: salbutamol. Astma xurujida bronxlarni kengaytirib, nafasni yengillashtiradi. Koʻpincha ogʻizga sepiladi. Yordam bermasa yoki tez-tez kerak boʻlsa, bir yuz uchga yoki shifokorga murojaat qiling.",
+   "aliases": [
+    "salbutamol",
+    "сальбутамол",
+    "ventolin",
+    "вентолин"
+   ]
+  },
+  {
+   "id": "burun",
+   "name": "Burun bitishiga qarshi tomchi",
+   "cat": "Shamollash va nafas",
+   "text": "Tarkibidagi modda burun tomirlarini toraytiradi va nafasni ochadi. Bir necha kundan ortiq ishlatilsa, burun oʻrganib qoladi. Bolalar uchun alohida turi bor. Koʻzga tomizmang.",
+   "aliases": [
+    "xylometazoline",
+    "ксилометазолин",
+    "нафтизин",
+    "naphthyzin",
+    "otrivin",
+    "отривин",
+    "nazivin",
+    "називин",
+    "oxymetazoline",
+    "оксиметазолин"
+   ]
+  },
+  {
+   "id": "timolol",
+   "name": "Timolol",
+   "cat": "Koʻz tomchisi",
+   "text": "Bu koʻz tomchisi. Glaukomada koʻz ichi bosimini tushiradi. Astma yoki yurak urishi sekinligi boʻlsa, xavfli, shifokorga ayting. Glaukoma tomchisini oʻzboshimchalik bilan toʻxtatmang.",
+   "aliases": [
+    "timolol",
+    "тимолол",
+    "arutimol",
+    "арутимол"
+   ]
+  },
+  {
+   "id": "latanoprost",
+   "name": "Latanoprost",
+   "cat": "Koʻz tomchisi",
+   "text": "Bu koʻz tomchisi. Glaukomada koʻz ichi bosimini tushiradi. Koʻz rangini biroz toʻqlashtirishi mumkin. Shifokor aytmaguncha toʻxtatmang.",
+   "aliases": [
+    "latanoprost",
+    "латанопрост",
+    "xalatan",
+    "ксалатан"
+   ]
+  },
+  {
+   "id": "taufon",
+   "name": "Taufon",
+   "cat": "Koʻz tomchisi",
+   "text": "Bu koʻz tomchisi, tarkibi: taurin. Shifokor tavsiyasi bilan koʻz toʻqimalarini qoʻllab-quvvatlash uchun ishlatiladi. Flakon uchini koʻzga va qoʻlga tekkizmang.",
+   "aliases": [
+    "taufon",
+    "тауфон",
+    "taurine",
+    "таурин"
+   ]
+  },
+  {
+   "id": "vitc",
+   "name": "Vitamin C",
+   "cat": "Vitamin",
+   "text": "Tarkibi: askorbin kislotasi. Vitamin yetishmaganda ishlatiladi. Koʻp ichilsa, qorinni bezovta qiladi. Buyrakda tosh boʻlsa, shifokordan soʻrang.",
+   "aliases": [
+    "askorbin",
+    "аскорбиновая",
+    "ascorbic"
+   ]
+  },
+  {
+   "id": "vitd",
+   "name": "Vitamin D",
+   "cat": "Vitamin",
+   "text": "Tarkibi: kolekalsiferol. Kalsiy soʻrilishiga yordam beradi, suyaklarni mustahkamlaydi. Ortiqcha miqdori zararli, shuning uchun miqdorini shifokor bilan kelishing.",
+   "aliases": [
+    "aquadetrim",
+    "аквадетрим",
+    "cholecalciferol",
+    "колекальциферол",
+    "холекальциферол"
+   ]
+  },
+  {
+   "id": "magne",
+   "name": "Magniy, vitamin B6 bilan",
+   "cat": "Vitamin",
+   "text": "Tarkibi: magniy va vitamin be olti. Magniy yetishmaganda, mushak tortishishi va asabiylikda ishlatiladi. Buyrak kasalligi boʻlsa, shifokordan soʻrang.",
+   "aliases": [
+    "magne b6",
+    "магне в6",
+    "magnelis",
+    "магнелис",
+    "magnerot",
+    "магнерот"
+   ]
+  },
+  {
+   "id": "yod",
+   "name": "Yod eritmasi",
+   "cat": "Sirtga",
+   "text": "Faqat sirtga ishlatiladi. Yara chetlarini zararsizlantiradi. Ichish mumkin emas! Ochiq yaraning ichiga va koʻzga tomizmang. Kiyimda dogʻ qoldiradi.",
+   "aliases": [
+    "раствор йода",
+    "йода раствор",
+    "iodine",
+    "yod eritmasi"
+   ]
+  },
+  {
+   "id": "zelyonka",
+   "name": "Brilliant yashili",
+   "cat": "Sirtga",
+   "text": "Faqat sirtga ishlatiladi. Kichik tirnalish va yara atrofiga surtiladi. Ichish mumkin emas! Koʻzga tekkizmang. Teri va kiyimni yashil qiladi.",
+   "aliases": [
+    "бриллиантовый",
+    "бриллиантовая",
+    "brilliant green",
+    "brilliant yashili"
+   ]
+  },
+  {
+   "id": "peroksid",
+   "name": "Vodorod peroksidi",
+   "cat": "Sirtga",
+   "text": "Faqat sirtga ishlatiladi. Yarani yuvadi va mayda qon ketishini toʻxtatadi, terida koʻpiradi. Ichish mumkin emas! Koʻzga tekkizmang. Suvga oʻxshaydi, idishini alohida saqlang.",
+   "aliases": [
+    "перекись водорода",
+    "hydrogen peroxide",
+    "vodorod peroksidi"
+   ]
+  },
+  {
+   "id": "xlorgeksidin",
+   "name": "Xlorgeksidin",
+   "cat": "Sirtga",
+   "text": "Antiseptik, teri va yarani zararsizlantiradi. Ichish mumkin emas! Koʻz va quloqqa tomizmang. Suvga oʻxshaydi, shuning uchun idishiga belgi qoʻyib qoʻying.",
+   "aliases": [
+    "chlorhexidine",
+    "хлоргексидин",
+    "xlorgeksidin"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "cls": "bottle",
+   "name": "Shisha idish",
+   "text": "Suv, sharbat yoki yogʻ saqlanadi. Ichishdan oldin hidlab koʻring. Uy kimyosini hech qachon ichimlik idishida saqlamang."
+  },
+  {
+   "cls": "cup",
+   "name": "Piyola",
+   "text": "Choy va suv ichish uchun. Issiq choy quyayotganda barmoq uchini chetiga qoʻying yoki ovoziga quloq soling: idish toʻlgan sari ovoz ingichkalashadi."
+  },
+  {
+   "cls": "wine glass",
+   "name": "Qadah",
+   "text": "Ichimlik uchun, moʻrt boʻladi. Oyogʻidan ushlang. Sinib qolsa, yalangoyoq yurmang va boʻlaklarini qoʻl bilan termang."
+  },
+  {
+   "cls": "fork",
+   "name": "Sanchqi",
+   "text": "Ovqatni sanchib olish uchun. Uchlari oʻtkir, idishga uchini pastga qaratib soling."
+  },
+  {
+   "cls": "knife",
+   "name": "Pichoq",
+   "text": "Kesish uchun. Ehtiyot boʻling, oʻtkir! Dastasidan ushlang, tigʻini oʻzingizdan teskari tuting. Ishlatib boʻlgach, doim bitta joyga qoʻying."
+  },
+  {
+   "cls": "spoon",
+   "name": "Qoshiq",
+   "text": "Suyuq ovqat va choy uchun. Osh qoshigʻi katta, choy qoshigʻi kichik boʻladi. Dori ichishda oddiy qoshiq oʻrniga oʻlchov qoshigʻidan foydalaning."
+  },
+  {
+   "cls": "bowl",
+   "name": "Kosa",
+   "text": "Shoʻrva, salat va meva uchun chuqur idish. Issiq ovqat solingan boʻlsa, tagiga laganda qoʻyib koʻtaring."
+  },
+  {
+   "cls": "banana",
+   "name": "Banan",
+   "text": "Toʻyimli meva, kaliyga boy. Poʻstlogʻi uchidan oson archiladi. Yumshoq boʻlsa, pishgan. Poʻstlogʻini polda qoldirmang, sirpanchiq boʻladi."
+  },
+  {
+   "cls": "apple",
+   "name": "Olma",
+   "text": "Tolaga boy meva. Yaxshilab yuvib yeng. Qattiq va silliq boʻlsa, yangi. Yumshoq joyi boʻlsa, ezilgan boʻlishi mumkin."
+  },
+  {
+   "cls": "orange",
+   "name": "Apelsin",
+   "text": "Vitamin sega boy sitrus meva. Ogʻirrogʻi sersuv boʻladi. Hididan ham oson taniladi."
+  },
+  {
+   "cls": "sandwich",
+   "name": "Buterbrod",
+   "text": "Non orasiga masalliq solingan yegulik. Ichida goʻsht yoki tuxum boʻlsa, issiqda uzoq qoldirmang."
+  },
+  {
+   "cls": "carrot",
+   "name": "Sabzi",
+   "text": "Koʻz uchun foydali vitamin aga boy sabzavot. Oshga ham, salatga ham ishlatiladi. Artishda maxsus archgich pichoqdan xavfsizroq."
+  },
+  {
+   "cls": "broccoli",
+   "name": "Brokkoli",
+   "text": "Karam oilasidan, vitaminlarga boy sabzavot. Yaxshilab yuvib, qisqa vaqt qaynatib yoki bugʻda pishirib yeyiladi."
+  },
+  {
+   "cls": "hot dog",
+   "name": "Hot-dog",
+   "text": "Non ichiga sosiska solingan yegulik. Issiq boʻlishi mumkin, sousi tomib ketmasligi uchun salfetka bilan ushlang."
+  },
+  {
+   "cls": "pizza",
+   "name": "Pitsa",
+   "text": "Xamir ustiga pishloq va masalliq solib pishiriladi. Yangi pishgani juda issiq boʻladi, avval ozgina tishlab koʻring."
+  },
+  {
+   "cls": "donut",
+   "name": "Pishiriq",
+   "text": "Shirin xamir ovqat. Qandi koʻp, qandli diabeti borlar ehtiyot boʻlsin."
+  },
+  {
+   "cls": "cake",
+   "name": "Tort",
+   "text": "Bayramona shirinlik. Ustida sham boʻlsa, qoʻl choʻzishdan oldin oʻchirilganini soʻrang. Qandi koʻp."
+  },
+  {
+   "cls": "cell phone",
+   "name": "Telefon",
+   "text": "Aloqa va yordam quroli. Sozlamalarida koʻzi ojizlar uchun ekranni oʻqib beruvchi yordamchi bor. Androidda TalkBack, ayfonda VoiceOver deb ataladi."
+  },
+  {
+   "cls": "remote",
+   "name": "Pult",
+   "text": "Televizor yoki konditsionerni boshqaradi. Kerakli tugmaga kichik yopishqoq belgi yopishtirsangiz, barmoq bilan oson topasiz."
+  },
+  {
+   "cls": "mouse",
+   "name": "Kompyuter sichqonchasi",
+   "text": "Kompyuterni boshqarish uchun. Koʻpchilik ekran oʻquvchi dasturlar sichqonchasiz, klaviatura bilan ishlaydi."
+  },
+  {
+   "cls": "keyboard",
+   "name": "Klaviatura",
+   "text": "Matn yozish uchun. Ef va jey harflarida kichik boʻrtiq bor. Koʻrsatkich barmoqlaringizni shularga qoʻysangiz, qolgan harflarni topish oson."
+  },
+  {
+   "cls": "laptop",
+   "name": "Noutbuk",
+   "text": "Ish va oʻqish uchun kompyuter. En ve de ey degan bepul dastur ekrandagi yozuvni ovoz chiqarib oʻqiydi. Suyuqlikdan uzoqroq tuting."
+  },
+  {
+   "cls": "book",
+   "name": "Kitob",
+   "text": "Bilim manbai. Sahifasini ochib, matnni oʻqi tugmasini bossangiz, sizga oʻqib beraman."
+  },
+  {
+   "cls": "clock",
+   "name": "Soat",
+   "text": "Vaqtni koʻrsatadi. Aniq vaqtni bilish uchun foydali boʻlimida soat tugmasini bosing, aytib beraman."
+  },
+  {
+   "cls": "scissors",
+   "name": "Qaychi",
+   "text": "Qogʻoz va mato kesish uchun. Ehtiyot boʻling, uchi oʻtkir! Birovga berayotganda dastasini uzating, yopiq holda saqlang."
+  },
+  {
+   "cls": "teddy bear",
+   "name": "Oʻyinchoq ayiq",
+   "text": "Yumshoq oʻyinchoq, bolalar uchun. Mayda qismlari boʻlsa, juda kichik bolaga bermang."
+  },
+  {
+   "cls": "hair drier",
+   "name": "Fen",
+   "text": "Soch quritish uchun, elektrda ishlaydi. Hoʻl qoʻl bilan ushlamang, suv yonida ishlatmang. Uchi qizib ketadi, oʻchirgach sovishini kuting."
+  },
+  {
+   "cls": "toothbrush",
+   "name": "Tish choʻtkasi",
+   "text": "Tish tozalash uchun, kuniga ikki marta. Taxminan uch oyda yangilang. Oilada adashtirmaslik uchun dastasiga rezina halqa oʻrab qoʻying."
+  },
+  {
+   "cls": "umbrella",
+   "name": "Soyabon",
+   "text": "Yomgʻir va quyoshdan saqlaydi. Ochishdan oldin atrofda odam yoʻqligiga ishonch hosil qiling. Yurishda hassa ishlatishga xalaqit bermasin."
+  },
+  {
+   "cls": "handbag",
+   "name": "Sumka",
+   "text": "Buyumlarni olib yurish uchun. Hujjat, kalit va telefonni har doim bitta choʻntakka soling, shunda tez topasiz."
+  },
+  {
+   "cls": "backpack",
+   "name": "Ryukzak",
+   "text": "Yelkaga osiladigan sumka. Ikki qoʻlingiz boʻsh qoladi, hassa bilan yurishda qulay. Ogʻir narsalarni tagiga soling."
+  },
+  {
+   "cls": "vase",
+   "name": "Guldon",
+   "text": "Gul qoʻyish uchun, moʻrt boʻladi. Stol chetidan uzoqroqqa qoʻying. Suvini har kuni almashtiring."
+  },
+  {
+   "cls": "sports ball",
+   "name": "Toʻp",
+   "text": "Oʻyin uchun. Koʻzi ojizlar uchun ichida qoʻngʻirogʻi bor maxsus toʻplar ham bor, golbol oʻyinida shunday toʻp ishlatiladi."
+  },
+  {
+   "cls": "tie",
+   "name": "Galstuk",
+   "text": "Rasmiy kiyimga taqiladi. Rangini bilish uchun rang tugmasidan foydalaning. Tugib qoʻyilganini boʻshatib saqlasangiz, qayta bogʻlash shart emas."
+  },
+  {
+   "cls": "potted plant",
+   "name": "Tuvakdagi gul",
+   "text": "Xona gullari havoni tetiklashtiradi. Tuprogʻiga barmoq tekkizing, quruq boʻlsa, suv quying. Ayrimlari zaharli, ogʻizga olmang."
+  },
+  {
+   "cls": "suitcase",
+   "name": "Chamadon",
+   "text": "Safar uchun. Dastasiga boʻrtma belgi yoki lenta bogʻlab qoʻying, boshqalarnikidan oson ajratasiz."
+  }
+ ],
+ "tips": [
+  {
+   "id": "tip_1",
+   "name": "Dorilarni ajratish",
+   "text": "Dorilarni adashtirmaslik uchun har bir qutiga har xil sonda rezina halqa oʻrang. Masalan, bitta halqa ertalabgi, ikkita halqa kechki dori."
+  },
+  {
+   "id": "tip_2",
+   "name": "Pullarni ajratish",
+   "text": "Pullarni ajratish uchun har bir qiymatni oʻzgacha buklang. Masalan, birini buklamang, ikkinchisini teng ikkiga, uchinchisini uzunasiga buklang."
+  },
+  {
+   "id": "tip_3",
+   "name": "Choy quyish",
+   "text": "Choy quyishda piyolani likopchaga qoʻying, choynak jumragini piyola chetiga tekkizing va sekin quying. Ovoz ingichkalashsa, piyola toʻlayapti."
+  },
+  {
+   "id": "tip_4",
+   "name": "Koʻchani kesib oʻtish",
+   "text": "Koʻchani kesib oʻtishda toʻxtab, mashinalar ovoziga quloq soling. Sokin elektromobillar borligini unutmang. Iloji boʻlsa, yonidagi odamdan yordam soʻrang."
+  },
+  {
+   "id": "tip_5",
+   "name": "Hassa bilan yurish",
+   "text": "Hassani tanangiz oʻrtasida tuting. Chap oyoq qadam bosganda hassa oʻngga, oʻng oyoqda chapga tegsin. Shunda keyingi qadam joyi tekshirilgan boʻladi."
+  },
+  {
+   "id": "tip_6",
+   "name": "Hamroh bilan yurish",
+   "text": "Kimdir sizga yoʻl koʻrsatsa, uning qoʻlidan emas, tirsagidan ushlang va yarim qadam orqada yuring. Shunda burilish va zinani oldindan sezasiz."
+  },
+  {
+   "id": "tip_7",
+   "name": "Kiyim rangini bilish",
+   "text": "Kiyim ranglarini bilish uchun yorligʻiga tugma yoki tugun tiking. Bitta tugun qora, ikkita tugun koʻk degandek oʻzingizga qoida oʻylab toping."
+  },
+  {
+   "id": "tip_8",
+   "name": "Gaz hidi kelsa",
+   "text": "Gaz hidi kelsa, chiroqni yoqmang ham, oʻchirmang ham. Derazani oching, tashqariga chiqing va bir yuz toʻrtga qoʻngʻiroq qiling."
+  },
+  {
+   "id": "tip_9",
+   "name": "Oshxonada",
+   "text": "Pishiriqda taymerdan foydalaning. Telefonga, oʻn daqiqaga taymer qoʻy desangiz bas. Uzun yengli kiyimni shimarib oling, plita yonida osilib turmasin."
+  },
+  {
+   "id": "tip_10",
+   "name": "Uydagi tartib",
+   "text": "Uydagi har bir narsaning oʻz joyi boʻlsin. Oila aʼzolaringizdan eshiklarni yo toʻliq ochiq, yo toʻliq yopiq qoldirishni soʻrang. Yarim ochiq eshik xavfli."
+  },
+  {
+   "id": "tip_11",
+   "name": "Brayl yozuvi",
+   "text": "Bilasizmi? Brayl yozuvi olti nuqtadan iborat. Uni Lui Brayl oʻn besh yoshida ishlab chiqqan. Bugun bu yozuv dunyoning yuzdan ortiq tiliga moslashtirilgan."
+  },
+  {
+   "id": "tip_12",
+   "name": "Sogʻlom odat",
+   "text": "Uzoq oʻtirgandan keyin sekin turing va bir oz kutib, keyin yuring. Har kuni yarim soat sayr qilish uyqu, yurak va kayfiyat uchun foydali."
+  }
+ ]
+}

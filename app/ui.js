@@ -36,7 +36,7 @@
   }
 
   /* ============================ Yoʻnalish ============================ */
-  var VIEWS = ["home", "history", "settings", "help"];
+  var VIEWS = ["home", "tools", "history", "settings", "help"];
   var current = null;
   function route() {
     var name = (location.hash.replace(/^#\/?/, "") || "home").split("?")[0];
@@ -52,9 +52,10 @@
     $$(".tab").forEach(function (t) {
       if (t.getAttribute("data-tab") === name) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
     });
-    var titles = { home: "KoʻzMadad AI", history: "Tarix — KoʻzMadad", settings: "Sozlamalar — KoʻzMadad", help: "Yordam — KoʻzMadad" };
+    var titles = { home: "KoʻzMadad AI", tools: "Foydali — KoʻzMadad", history: "Tarix — KoʻzMadad", settings: "Sozlamalar — KoʻzMadad", help: "Yordam — KoʻzMadad" };
     document.title = titles[name];
     if (name === "history") renderHistory();
+    if (name === "tools") renderLib();
     if (name === "settings") refreshModels();
     window.scrollTo(0, 0);
     // Ekran oʻquvchi uchun: yangi sahifa sarlavhasiga fokus
@@ -109,6 +110,7 @@
 
   /* ============================ Tarix ============================ */
   var KIND = {
+    hand:   { label: "Qoʻlda", icon: "i-hand", tone: "" },
     read:   { label: "Matn",  icon: "i-read", tone: "" },
     object: { label: "Buyum", icon: "i-eye",  tone: "tone-danger" },
     color:  { label: "Rang",  icon: "i-drop", tone: "tone-signal" },
@@ -117,6 +119,7 @@
   var history = load("kz-history", []);
   var filter = "all";
   App.on(function (ev) {
+    if (ev.type === "sos") return openSos();
     if (ev.type === "toast") return toast(ev.text, ev.tone);
     if (ev.type === "error" && ev.reason === "load") return toast("SI modelini yuklab boʻlmadi. Internetni tekshiring.", "danger", { label: "Sozlamalar", run: function () { location.hash = "#/settings"; } });
     if (ev.type !== "result" || !S.history || !KIND[ev.kind]) return;
@@ -196,19 +199,19 @@
   });
 
   /* ============================ SI modellari ============================ */
-  var KEYS = { object: "lib/coco/model.json", read: "lib/lang/uzb.traineddata.gz", depth: "lib/depth/midas-small-u8.onnx" };
+  var KEYS = { object: "lib/coco/model.json", read: "lib/lang/uzb.traineddata.gz", depth: "lib/depth/midas-small-u8.onnx", info: "audio/info/i_suitcase.mp3" };
   var modelsEl = $("#models"), modelsBtn = $("#models-btn"), modelsChip = $("#models-chip"), modelsSub = $("#models-sub"), modelsProg = $("#models-progress");
-  var status = { object: "idle", read: "idle", depth: "idle" }, downloading = false;
+  var status = { object: "idle", read: "idle", depth: "idle", info: "idle" }, downloading = false;
   function paintModels() {
     $$("#models-steps li").forEach(function (li) { li.setAttribute("data-status", status[li.getAttribute("data-step")]); });
     var done = Object.keys(status).filter(function (k) { return status[k] === "done"; }).length;
     var err = Object.keys(status).some(function (k) { return status[k] === "error"; });
     modelsProg.hidden = !downloading;
-    modelsProg.firstElementChild.style.setProperty("--value", Math.max(8, done / 3 * 100) + "%");
+    modelsProg.firstElementChild.style.setProperty("--value", Math.max(8, done / 4 * 100) + "%");
     modelsBtn.setAttribute("data-loading", downloading ? "true" : "false");
     modelsBtn.setAttribute("aria-busy", downloading ? "true" : "false");
     var icn = $("#models-icon");
-    if (done === 3) {
+    if (done === 4) {
       modelsEl.setAttribute("data-state", "done");
       modelsChip.className = "chip chip-success"; modelsChip.textContent = "Tayyor";
       modelsSub.textContent = "Hammasi qurilmada saqlangan — internetsiz ishlaydi.";
@@ -222,11 +225,11 @@
         modelsSub.textContent = navigator.onLine ? "Yuklashda xato boʻldi. Qayta urinib koʻring." : "Internet yoʻq. Ulanib, qayta urinib koʻring.";
         modelsBtn.lastElementChild.textContent = "Qayta urinish";
       } else if (downloading) {
-        modelsChip.className = "chip chip-brand"; modelsChip.textContent = done + " / 3";
+        modelsChip.className = "chip chip-brand"; modelsChip.textContent = done + " / 4";
         modelsSub.textContent = "Yuklanmoqda… Ilovani yopmang.";
       } else {
-        modelsChip.className = "chip"; modelsChip.textContent = done ? done + " / 3" : "Yuklanmagan";
-        modelsSub.textContent = "Taxminan 50 MB. Bir marta yuklab olinadi.";
+        modelsChip.className = "chip"; modelsChip.textContent = done ? done + " / 4" : "Yuklanmagan";
+        modelsSub.textContent = "Taxminan 55 MB. Bir marta yuklab olinadi.";
         modelsBtn.lastElementChild.textContent = "Oldindan yuklab olish";
       }
     }
@@ -241,7 +244,7 @@
     if (downloading) return;
     if (!navigator.onLine) { toast("Internet yoʻq. Ulanib, qayta urinib koʻring.", "danger"); return; }
     downloading = true;
-    var order = ["object", "read", "depth"].filter(function (k) { return status[k] !== "done"; });
+    var order = ["info", "object", "read", "depth"].filter(function (k) { return status[k] !== "done"; });
     order.forEach(function (k) { status[k] = "idle"; });
     paintModels();
     var chain = Promise.resolve(), failed = 0;
@@ -267,6 +270,77 @@
   window.addEventListener("online", function () { paintNet(); toast("Internet qayta ulandi", "success"); });
   window.addEventListener("offline", function () { paintNet(); toast("Internet yoʻq. Yuklangan funksiyalar ishlashda davom etadi.", "info"); });
   paintNet();
+
+  /* ============================ Foydali ============================ */
+  var toolOut = $("#tool-out");
+  function toolShow(t) { toolOut.hidden = !t; toolOut.textContent = t || ""; }
+  $("#tool-time").addEventListener("click", function () { toolShow(App.sayTime()); });
+  $("#tool-tip").addEventListener("click", function () { App.sayTip().then(function (t) { toolShow(t ? t.text : "Maʼlumot yuklanmadi. Qayta urinib koʻring."); }); });
+  $("#tool-light").addEventListener("click", function () {
+    if (App.isBusy()) return;
+    toolShow("Yorugʻlik oʻlchanmoqda…");
+    App.run("light").then(function () { toolShow($("#result").textContent); });
+  });
+
+  var sos = $("#sos-sheet"), sosLink = $("#sos-contact"), sosInput = $("#sos-input"), sosErr = $("#sos-err");
+  function paintContact() { sosLink.hidden = !S.contact; if (S.contact) { sosLink.href = "tel:" + S.contact; sosInput.value = S.contact; } else { sosLink.removeAttribute("href"); } }
+  function openSos() { paintContact(); sosErr.textContent = ""; sosInput.removeAttribute("aria-invalid"); if (!sos.open) sos.showModal(); $("#sos-sheet a").focus(); }
+  $("#tool-sos").addEventListener("click", function () { openSos(); App.play(["sos_open"]); });
+  $("#sos-close").addEventListener("click", function () { sos.close(); });
+  sos.addEventListener("click", function (e) { if (e.target === sos) sos.close(); });
+  sos.addEventListener("close", function () { App.stopAll(); });
+  $("#sos-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = sosInput.value.replace(/[\s()-]/g, "");
+    if (n && !/^\+?\d{3,15}$/.test(n)) { sosErr.textContent = "Raqamni toʻgʻri yozing, masalan +998901234567"; sosInput.setAttribute("aria-invalid", "true"); sosInput.focus(); return; }
+    sosErr.textContent = ""; sosInput.removeAttribute("aria-invalid");
+    S.contact = n; persist(); paintContact();
+    sosErr.textContent = ""; $("#sos-form button").textContent = "Saqlandi"; setTimeout(function () { $("#sos-form button").textContent = "Saqlash"; }, 2000);
+    App.vibrate(40);
+  });
+
+  /* ------- Maʼlumotnoma ------- */
+  var lib = "meds", libList = $("#lib-list"), libEmpty = $("#lib-empty"), libSearch = $("#lib-search"), libBtn = $("#lib-empty-btn");
+  function plain(t) { return t.toLowerCase().replace(/[ʻʼ‘’`']/g, ""); }
+  function libEntries(d) {
+    if (lib === "meds") return d.meds.map(function (m) { return { name: m.name, sub: m.cat, text: m.text, ids: ["mn_" + m.id, "m_" + m.id, "med_note"], key: m.id, extra: m.aliases.join(" ") }; });
+    if (lib === "items") return d.items.map(function (i) { var k = i.cls.replace(/ /g, "_"); return { name: i.name, text: i.text, ids: ["o_" + k, "i_" + k], key: k }; });
+    return d.tips.map(function (t) { return { name: t.name, text: t.text, ids: [t.id], key: t.id }; });
+  }
+  var LIB_ICON = { meds: "i-pill", items: "i-hand", tips: "i-sparkle" }, entries = [];
+  function renderLib() {
+    $("#lib-note").hidden = lib !== "meds";
+    if (!KZInfo.get()) libList.innerHTML = [1, 2, 3, 4].map(function () { return '<li class="list-stack" aria-hidden="true"><div class="skeleton skeleton-line" style="width:45%"></div><div class="skeleton skeleton-line" style="width:75%"></div></li>'; }).join("");
+    App.loadInfo().then(function (d) {
+      var q = plain(libSearch.value.trim());
+      var near = lib === "meds" && q ? KZInfo.match(libSearch.value).map(function (x) { return x.med.id; }) : [];
+      entries = libEntries(d).filter(function (e) { return !q || plain(e.name + " " + (e.sub || "") + " " + (e.extra || "")).indexOf(q) >= 0 || near.indexOf(e.key) >= 0; });
+      libList.hidden = !entries.length; libEmpty.hidden = !!entries.length;
+      $("#lib-count").textContent = q ? entries.length + " ta natija" : "";
+      $("#lib-empty-title").textContent = "Topilmadi";
+      $("#lib-empty-text").textContent = "“" + libSearch.value.trim() + "” boʻyicha maʼlumot yoʻq. Boshqacha yozib koʻring.";
+      libBtn.firstElementChild.textContent = "Qidiruvni tozalash";
+      libList.innerHTML = entries.map(function (e, i) {
+        return '<li><button class="list-item lib-item" data-i="' + i + '" aria-expanded="false"><span class="list-icon">' + icon(LIB_ICON[lib]) + '</span><span class="list-body"><span class="list-title">' + esc(e.name) + '</span>' +
+          (e.sub ? '<span class="list-sub">' + esc(e.sub) + '</span>' : '') + '</span><span class="lib-play">' + icon("i-play") + '</span></button><p class="lib-text" hidden>' + esc(e.text) + '</p></li>';
+      }).join("");
+    }, function () {
+      libList.hidden = true; libEmpty.hidden = false;
+      $("#lib-empty-title").textContent = "Maʼlumot yuklanmadi"; $("#lib-empty-text").textContent = "Internetni tekshirib, qayta urinib koʻring.";
+      libBtn.firstElementChild.textContent = "Qayta urinish";
+    });
+  }
+  libList.addEventListener("click", function (e) {
+    var b = e.target.closest(".lib-item"); if (!b) return;
+    var open = b.getAttribute("aria-expanded") === "true";
+    $$(".lib-item[aria-expanded=true]", libList).forEach(function (x) { x.setAttribute("aria-expanded", "false"); x.nextElementSibling.hidden = true; });
+    if (open) return App.stopAll();
+    b.setAttribute("aria-expanded", "true"); b.nextElementSibling.hidden = false;
+    App.vibrate(30); App.play(entries[+b.getAttribute("data-i")].ids);
+  });
+  libSearch.addEventListener("input", renderLib);
+  libBtn.addEventListener("click", function () { libSearch.value = ""; renderLib(); libSearch.focus(); });
+  $$('input[name="lib"]').forEach(function (r) { r.addEventListener("change", function () { if (r.checked) { lib = r.value; libSearch.value = ""; App.stopAll(); renderLib(); } }); });
 
   /* ============================ Yordam ============================ */
   $("#help-listen").addEventListener("click", function () { App.play(["help"]); });

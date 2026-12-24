@@ -32,5 +32,6 @@ Ask before destructive operations, production deployments, irreversible migratio
 - Users are blind and low-vision Uzbek speakers. All UI text is Uzbek (Latin). Every action must be usable without sight: spoken feedback, large touch targets, screen-reader labels, vibration.
 - Fixed spoken phrases are pre-recorded clips in `app/audio/` (`phrases.json` maps id → text). Add new phrases there; do not rely on device TTS for fixed UI messages.
 - Design tokens live in `app/styles/tokens.css`, components in `app/styles/components.css`; the living style guide is `app/design-system.html`. Use tokens, not raw values.
+- Medicine/item knowledge: `app/data/info.json` + clips in `app/audio/info/`; matching in `app/info.js` (add look-alike drug names to `DECOYS`). Run `node --test tests/info.test.js`. Bump `INFO_CACHE` in `app/sw.js` when clips change.
 - Bump `VERSION` in `app/sw.js` whenever app files change so installed apps update.
 - Deploy: merge to `main`; GitHub Pages workflow publishes it.

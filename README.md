@@ -34,6 +34,13 @@ Telefonga oʻrnatiladigan ilova (PWA): **https://ibotovdavron.github.io/ok/app/*
 
 Oʻrnatish: telefonda havolani Chrome'da oching → menyu → **“Bosh ekranga qoʻshish”** / **“Ilovani oʻrnatish”**.
 
+## Qoʻlimda nima? va Foydali boʻlimi
+
+- **Qoʻlimda nima?** — dori qutisidagi yozuv (OCR) 50 ta dorilik roʻyxat bilan solishtiriladi; topilsa tarkibi, vazifasi, ehtiyot choralari va yaroqlilik muddati aytiladi. Dori boʻlmasa — buyum nomi, rangi va vazifasi.
+- **Foydali** — soat va sana, yorugʻlik, maslahatlar, shoshilinch qoʻngʻiroqlar, dorilar va buyumlar maʼlumotnomasi.
+- Maʼlumotlar: `app/data/info.json`, ovozlar: `app/audio/info/`, tanish mantigʻi: `app/info.js`. Testlar: `node --test tests/info.test.js`.
+- Dori matnlari umumiy maʼlumot; ommaviy ishlatishdan oldin shifokor yoki farmatsevt tekshirishi kerak.
+
 ## Dizayn tizimi
 
 Ilova yagona dizayn tizimi ustida qurilgan:

@@ -189,6 +189,21 @@ button.list-item:active, a.list-item:active { background: var(--surface-2); }
 .slider-scale { display: flex; justify-content: space-between; font-size: var(--fs-xs); color: var(--text-subtle); margin-top: 2px; }
 
 /* =====================================================================
+   Matn maydoni va qidiruv
+   ===================================================================== */
+.field, .search input {
+  width: 100%; min-width: 0; min-height: var(--tap-min); padding: 0 var(--sp-4); border-radius: var(--r-md);
+  background: var(--surface-1); border: var(--border-w) solid var(--border-strong); color: var(--text); font-size: var(--fs-md);
+}
+.field::placeholder, .search input::placeholder { color: var(--text-subtle); opacity: 1; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: var(--fs-sm); }
+.field-error:empty { display: none; }
+.search { position: relative; }
+.search .icon { position: absolute; left: var(--sp-4); top: 50%; transform: translateY(-50%); color: var(--text-subtle); pointer-events: none; }
+.search input { padding-left: calc(var(--sp-4) + var(--icon-md) + var(--sp-3)); }
+
+/* =====================================================================
    Chip / holat belgisi
    ===================================================================== */
 .chip {
@@ -288,6 +303,7 @@ button.list-item:active, a.list-item:active { background: var(--surface-2); }
   background: none; border: 0; color: var(--text-subtle); font-size: var(--fs-xs); font-weight: var(--fw-medium);
   position: relative; transition: color var(--dur-base); text-decoration: none; min-height: var(--tap-min);
 }
+.tab span { font-size: min(var(--fs-xs), 3.6vw, 0.9375rem); white-space: nowrap; }
 .tab .icon { width: 24px; height: 24px; transition: transform var(--dur-slow) var(--ease-spring); }
 .tab[aria-current="page"] { color: var(--brand); }
 .tab[aria-current="page"] .icon { transform: translateY(-1px) scale(1.06); }

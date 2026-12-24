@@ -154,6 +154,26 @@ body.is-nav .camera { border-color: var(--success); box-shadow: 0 0 0 3px var(--
 }
 @keyframes pulse-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
 
+/* Keng plitka: Qoʻlimda nima? */
+.tile-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--sp-4); }
+.tile-wide .tile-icon { margin: 0; }
+.tile-copy { display: flex; flex-direction: column; }
+.tile-wide .tile-label { margin-top: 0; }
+
+/* =====================================================================
+   Foydali boʻlimi
+   ===================================================================== */
+.tool-out { margin-top: var(--sp-3); font-weight: var(--fw-medium); }
+#view-tools .search, #view-tools .lib-list, #view-tools #lib-note { margin-top: var(--sp-3); }
+.lib-item .list-sub { display: block; }
+.lib-play { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; color: var(--brand); }
+.lib-item[aria-expanded="true"] .lib-play { background: var(--brand-fill); color: var(--text-on-brand); }
+.lib-text { padding: 0 var(--sp-4) var(--sp-4) calc(var(--sp-4) + 36px + var(--sp-3)); color: var(--text-muted); animation: rise-in var(--dur-base) var(--ease-out); }
+.sos-list { margin: var(--sp-4) 0; }
+.sos-num { font-size: var(--fs-lg); }
+.sos-form { display: grid; gap: var(--sp-2); margin: var(--sp-4) 0; font-weight: var(--fw-medium); }
+.sos-row { display: flex; gap: var(--sp-2); }
+
 /* Asosiy CTA: Yoʻlda yordam */
 .nav-cta {
   grid-column: 1 / -1; position: relative; overflow: hidden;
@@ -192,7 +212,8 @@ body.is-nav .camera { border-color: var(--success); box-shadow: 0 0 0 3px var(--
 /* =====================================================================
    Tarix
    ===================================================================== */
-.history-filter { margin: var(--sp-2) 0 var(--sp-4); grid-auto-columns: auto; }
+.history-filter { margin: var(--sp-2) 0 var(--sp-4); display: flex; flex-wrap: wrap; }
+.history-filter label { flex: 1 0 auto; padding: 0 6px; }
 .history-group { margin-bottom: var(--sp-5); }
 .history-group > .t-overline { margin: 0 var(--sp-1) var(--sp-2); }
 .history-item { align-items: flex-start; }
@@ -221,7 +242,7 @@ body.is-nav .camera { border-color: var(--success); box-shadow: 0 0 0 3px var(--
    Yordam
    ===================================================================== */
 .help-hero {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-5);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-5);
   background:
     radial-gradient(120% 140% at 100% 0%, var(--brand-soft), transparent 60%),
     var(--surface-1);
@@ -315,17 +336,22 @@ body.is-nav .camera { border-color: var(--success); box-shadow: 0 0 0 3px var(--
   .view { padding-bottom: var(--sp-9); }
   .toast-region { bottom: var(--sp-6); }
   .topbar { padding-left: max(var(--gutter), calc((100vw - 88px - var(--content-max)) / 2 + var(--gutter))); padding-right: max(var(--sp-2), calc((100vw - 88px - var(--content-max)) / 2)); }
-  #view-history .page, #view-settings .page, #view-help .page { max-width: 640px; }
+  #view-tools .page, #view-history .page, #view-settings .page, #view-help .page { max-width: 640px; }
 }
 @media (max-width: 899px) {
   .camera { aspect-ratio: 2 / 1; }
   .camera-state { gap: var(--sp-1); padding: var(--sp-4); }
   .camera-state-icon { width: 44px; height: 44px; border-radius: var(--r-md); }
   .tile-label { font-size: var(--fs-md); }
+  .home-page { gap: var(--sp-2); }
+  .home-page .actions { gap: var(--sp-2); }
+  .home-page .camera { aspect-ratio: 2.4 / 1; }
+  .home-page .tile:not(.tile-wide) .tile-sub { display: none; }
+  .home-page .result-text { min-height: 1.3em; }
   .nav-cta { min-height: 88px; padding: var(--sp-3) var(--sp-4); }
   .nav-lbl { font-size: var(--fs-lg); }
-  /* Asosiy tugma (va “Toʻxtatish”) doim koʻrinadi — tab panel ustida yopishib turadi */
-  .nav-cta { position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sp-2)); z-index: var(--z-sticky); }
+  /* Yoʻl rejimida “Toʻxtatish” doim koʻrinadi; boshqa paytda plitkalarni yopib qoʻymasligi uchun oddiy joyida turadi */
+  body.is-nav .nav-cta { position: sticky; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sp-2)); z-index: var(--z-sticky); }
   .result { padding: var(--sp-3) var(--sp-4); }
   .result-actions { margin-top: var(--sp-2); }
   .tile { min-height: 0; padding: var(--sp-3) var(--sp-4); }

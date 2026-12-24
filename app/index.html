@@ -48,7 +48,7 @@
         <div class="ob-visual" aria-hidden="true">
           <div class="ob-feature-stack">
             <div class="ob-feature f1"><span class="tile-icon tone-iris"><svg class="icon"><use href="icons/sprite.svg#i-read"/></svg></span><span>Matnni oʻqiydi</span></div>
-            <div class="ob-feature f2"><span class="tile-icon tone-sky"><svg class="icon"><use href="icons/sprite.svg#i-eye"/></svg></span><span>Buyumni taniydi</span></div>
+            <div class="ob-feature f2"><span class="tile-icon tone-sky"><svg class="icon"><use href="icons/sprite.svg#i-eye"/></svg></span><span>Dori va buyumni taniydi</span></div>
             <div class="ob-feature f3"><span class="tile-icon tone-mint"><svg class="icon"><use href="icons/sprite.svg#i-walk"/></svg></span><span>Yoʻlda ogohlantiradi</span></div>
           </div>
         </div>
@@ -148,6 +148,11 @@
 
           <!-- Amallar -->
           <nav class="actions" aria-label="Asosiy amallar">
+            <button class="tile tile-wide act" data-mode="hand">
+              <span class="tile-icon tone-iris"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-hand"/></svg></span>
+              <span class="tile-copy"><span class="tile-label">Qoʻlimda nima?</span>
+              <span class="tile-sub">Dori yoki buyum: tarkibi, vazifasi</span></span>
+            </button>
             <button class="tile act" data-mode="color">
               <span class="tile-icon tone-amber"><svg class="icon"><use href="icons/sprite.svg#i-drop"/></svg></span>
               <span class="tile-label">Rangi qanday?</span>
@@ -156,7 +161,7 @@
             <button class="tile act-mic" id="btn-mic" aria-pressed="false">
               <span class="tile-icon tone-iris"><svg class="icon"><use href="icons/sprite.svg#i-mic"/></svg></span>
               <span class="tile-label">Ovozli buyruq</span>
-              <span class="tile-sub" id="mic-sub">“Oʻqi”, “bu nima”…</span>
+              <span class="tile-sub" id="mic-sub">“Dori”, “soat”, “oʻqi”…</span>
             </button>
             <button class="tile act" data-mode="read">
               <span class="tile-icon tone-sky"><svg class="icon"><use href="icons/sprite.svg#i-read"/></svg></span>
@@ -180,6 +185,56 @@
         </div>
       </section>
 
+      <!-- ============ FOYDALI ============ -->
+      <section class="view" id="view-tools" data-view="tools" aria-labelledby="tools-title" hidden>
+        <header class="topbar">
+          <h1 id="tools-title" class="topbar-title">Foydali</h1>
+          <a class="icon-btn" href="#/help" aria-label="Yordam"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-help"/></svg></a>
+        </header>
+        <div class="page">
+          <div class="actions tools-grid">
+            <button class="tile" id="tool-time">
+              <span class="tile-icon tone-iris"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-clock"/></svg></span>
+              <span class="tile-label">Soat va sana</span>
+              <span class="tile-sub">Hozirgi vaqtni aytadi</span>
+            </button>
+            <button class="tile" id="tool-light">
+              <span class="tile-icon tone-amber"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-bulb"/></svg></span>
+              <span class="tile-label">Yorugʻlik</span>
+              <span class="tile-sub">Chiroq yoniqmi?</span>
+            </button>
+            <button class="tile" id="tool-tip">
+              <span class="tile-icon tone-mint"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-sparkle"/></svg></span>
+              <span class="tile-label">Maslahat</span>
+              <span class="tile-sub">Har safar yangisi</span>
+            </button>
+            <button class="tile" id="tool-sos">
+              <span class="tile-icon tone-rose"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg></span>
+              <span class="tile-label">Shoshilinch</span>
+              <span class="tile-sub">103, 112 va yaqinlaringiz</span>
+            </button>
+          </div>
+          <p class="card card-pad tool-out" id="tool-out" role="status" hidden></p>
+
+          <div class="section-head"><h2 class="t-heading">Maʼlumotnoma</h2></div>
+          <div class="segmented" role="radiogroup" aria-label="Maʼlumot turi">
+            <input type="radio" name="lib" id="lib-meds" value="meds" checked><label for="lib-meds">Dorilar</label>
+            <input type="radio" name="lib" id="lib-items" value="items"><label for="lib-items">Buyumlar</label>
+            <input type="radio" name="lib" id="lib-tips" value="tips"><label for="lib-tips">Maslahatlar</label>
+          </div>
+          <div class="search"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-search"/></svg><input type="search" id="lib-search" placeholder="Nomini yozing" aria-label="Maʼlumotnomadan qidirish" autocomplete="off" enterkeyhint="search"></div>
+          <p class="sr-only" id="lib-count" role="status"></p>
+          <div id="lib-note" class="banner banner-signal"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-alert"/></svg><div><p class="banner-text">Umumiy maʼlumot, shifokor maslahati oʻrnini bosmaydi. Miqdorini qutidagi qoʻllanma yoki shifokordan bilib oling.</p></div></div>
+          <ul class="list lib-list" id="lib-list"></ul>
+          <div class="empty" id="lib-empty" hidden>
+            <div class="empty-art"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-search"/></svg></div>
+            <p class="empty-title" id="lib-empty-title">Topilmadi</p>
+            <p class="empty-text" id="lib-empty-text"></p>
+            <button class="btn btn-primary" id="lib-empty-btn"><span>Qidiruvni tozalash</span></button>
+          </div>
+        </div>
+      </section>
+
       <!-- ============ TARIX ============ -->
       <section class="view" id="view-history" data-view="history" aria-labelledby="history-title" hidden>
         <header class="topbar">
@@ -189,6 +244,7 @@
         <div class="page">
           <div class="segmented history-filter" role="radiogroup" aria-label="Turi boʻyicha saralash">
             <input type="radio" name="hf" id="hf-all" value="all" checked><label for="hf-all">Hammasi</label>
+            <input type="radio" name="hf" id="hf-hand" value="hand"><label for="hf-hand">Qoʻlda</label>
             <input type="radio" name="hf" id="hf-read" value="read"><label for="hf-read">Matn</label>
             <input type="radio" name="hf" id="hf-object" value="object"><label for="hf-object">Buyum</label>
             <input type="radio" name="hf" id="hf-color" value="color"><label for="hf-color">Rang</label>
@@ -269,7 +325,7 @@
               <span class="list-icon" id="models-icon"><svg class="icon"><use href="icons/sprite.svg#i-download"/></svg></span>
               <div class="list-body">
                 <p class="list-title">SI modellari</p>
-                <p class="list-sub" id="models-sub">Taxminan 50 MB. Bir marta yuklab olinadi.</p>
+                <p class="list-sub" id="models-sub">Taxminan 55 MB. Bir marta yuklab olinadi.</p>
               </div>
               <span class="chip" id="models-chip">Yuklanmagan</span>
             </div>
@@ -277,6 +333,7 @@
               <li data-step="object"><span class="step-dot"></span>Buyumlarni tanish</li>
               <li data-step="read"><span class="step-dot"></span>Matn oʻqish (lotin + kirill)</li>
               <li data-step="depth"><span class="step-dot"></span>Zinapoya va chuqur</li>
+              <li data-step="info"><span class="step-dot"></span>Dori va buyumlar ovozi</li>
             </ol>
             <div class="progress" id="models-progress" hidden><span></span></div>
             <button class="btn btn-primary btn-block" id="models-btn"><svg class="icon"><use href="icons/sprite.svg#i-download"/></svg><span>Oldindan yuklab olish</span></button>
@@ -284,6 +341,11 @@
 
           <div class="section-head"><h2 class="t-overline">Ilova</h2></div>
           <ul class="list">
+            <li><a class="list-item" href="#/help">
+              <span class="list-icon"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-help"/></svg></span>
+              <span class="list-body"><span class="list-title">Yordam va qoʻllanma</span></span>
+              <span class="list-trail"><svg class="icon icon-sm" aria-hidden="true"><use href="icons/sprite.svg#i-chevron"/></svg></span>
+            </a></li>
             <li><button class="list-item" id="set-replay-intro">
               <span class="list-icon"><svg class="icon"><use href="icons/sprite.svg#i-sparkle"/></svg></span>
               <span class="list-body"><span class="list-title">Tanishtiruvni qayta koʻrish</span></span>
@@ -300,7 +362,7 @@
               <span class="list-trail"><svg class="icon icon-sm"><use href="icons/sprite.svg#i-external"/></svg></span>
             </a></li>
           </ul>
-          <p class="t-micro settings-foot">KoʻzMadad AI · versiya 2.0</p>
+          <p class="t-micro settings-foot">KoʻzMadad AI · versiya 2.1</p>
         </div>
       </section>
 
@@ -319,6 +381,10 @@
 
           <div class="section-head"><h2 class="t-overline">Imkoniyatlar</h2></div>
           <div class="feature-list">
+            <article class="feature card">
+              <span class="tile-icon tone-iris"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-hand"/></svg></span>
+              <div><h3 class="feature-title">Qoʻlimda nima?</h3><p class="feature-text">Dori qutisini yoki buyumni 20 sm masofada tuting. Dorining tarkibi, vazifasi, ehtiyot choralari va muddatini, buyumning rangi va nimaga kerakligini aytadi.</p></div>
+            </article>
             <article class="feature card">
               <span class="tile-icon tone-mint"><svg class="icon"><use href="icons/sprite.svg#i-walk"/></svg></span>
               <div><h3 class="feature-title">Yoʻlda yordam</h3><p class="feature-text">Yurib ketayotganda toʻsiq, yuqoriga zinapoya va pastlikni (chuqur, pastga zinapoya) taxminiy masofasi bilan aytadi. Telefonni koʻkrak balandligida, kamerani biroz pastga qaratib ushlang.</p></div>
@@ -342,6 +408,12 @@
             <p class="t-caption">“Ovozli buyruq” tugmasini bosing va ayting:</p>
             <ul class="command-list">
               <li><span class="chip chip-brand">“Yoʻl”</span><span>yoʻlda yordamni yoqadi yoki oʻchiradi</span></li>
+              <li><span class="chip chip-brand">“Dori”</span><span>qoʻlingizdagi narsani tekshiradi</span></li>
+              <li><span class="chip chip-brand">“Aspirin”</span><span>istalgan dori nomi: maʼlumotini aytadi</span></li>
+              <li><span class="chip chip-brand">“Soat”</span><span>vaqt va sanani aytadi</span></li>
+              <li><span class="chip chip-brand">“Yorugʻlik”</span><span>chiroq yoniqligini aytadi</span></li>
+              <li><span class="chip chip-brand">“Maslahat”</span><span>foydali maslahat beradi</span></li>
+              <li><span class="chip chip-brand">“Tez yordam”</span><span>shoshilinch raqamlarni ochadi</span></li>
               <li><span class="chip chip-brand">“Oʻqi”</span><span>matnni oʻqiydi</span></li>
               <li><span class="chip chip-brand">“Bu nima”</span><span>buyumlarni aytadi</span></li>
               <li><span class="chip chip-brand">“Rang”</span><span>rangni aytadi</span></li>
@@ -368,9 +440,9 @@
     <!-- Pastki navigatsiya -->
     <nav class="tabbar" id="tabbar" aria-label="Boʻlimlar">
       <a class="tab" href="#/" data-tab="home" aria-current="page"><svg class="icon"><use href="icons/sprite.svg#i-home"/></svg><span>Bosh sahifa</span></a>
+      <a class="tab" href="#/tools" data-tab="tools"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-grid"/></svg><span>Foydali</span></a>
       <a class="tab" href="#/history" data-tab="history"><svg class="icon"><use href="icons/sprite.svg#i-history"/></svg><span>Tarix</span></a>
       <a class="tab" href="#/settings" data-tab="settings"><svg class="icon"><use href="icons/sprite.svg#i-settings"/></svg><span>Sozlamalar</span></a>
-      <a class="tab" href="#/help" data-tab="help"><svg class="icon"><use href="icons/sprite.svg#i-help"/></svg><span>Yordam</span></a>
     </nav>
   </div>
 
@@ -387,9 +459,32 @@
     </div>
   </dialog>
 
+  <!-- Shoshilinch qoʻngʻiroqlar -->
+  <dialog class="sheet" id="sos-sheet" aria-labelledby="sos-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-body">
+      <p class="sheet-title" id="sos-title">Shoshilinch qoʻngʻiroq</p>
+      <ul class="list sos-list">
+        <li><a class="list-item" href="tel:103" aria-label="Tez yordam, 103 ga qoʻngʻiroq qilish"><span class="list-icon tone-danger"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg></span><span class="list-body list-title">Tez yordam</span><b class="sos-num">103</b></a></li>
+        <li><a class="list-item" href="tel:112" aria-label="Qutqaruv xizmati, 112 ga qoʻngʻiroq qilish"><span class="list-icon tone-signal"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg></span><span class="list-body list-title">Qutqaruv xizmati</span><b class="sos-num">112</b></a></li>
+        <li><a class="list-item" href="tel:101" aria-label="Yongʻin xizmati, 101 ga qoʻngʻiroq qilish"><span class="list-icon tone-signal"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg></span><span class="list-body list-title">Yongʻin xizmati</span><b class="sos-num">101</b></a></li>
+        <li><a class="list-item" href="tel:102" aria-label="Militsiya, 102 ga qoʻngʻiroq qilish"><span class="list-icon tone-neutral"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg></span><span class="list-body list-title">Militsiya</span><b class="sos-num">102</b></a></li>
+        <li><a class="list-item" href="tel:104" aria-label="Gaz xizmati, 104 ga qoʻngʻiroq qilish"><span class="list-icon tone-neutral"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg></span><span class="list-body list-title">Gaz xizmati</span><b class="sos-num">104</b></a></li>
+      </ul>
+      <a class="btn btn-primary btn-lg btn-block" id="sos-contact" hidden><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-phone"/></svg><span>Yaqinimga qoʻngʻiroq</span></a>
+      <form id="sos-form" class="sos-form" novalidate>
+        <label for="sos-input">Yaqin odamingiz raqami</label>
+        <div class="sos-row"><input class="field" id="sos-input" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" aria-describedby="sos-err"><button class="btn btn-secondary">Saqlash</button></div>
+        <p class="field-error" id="sos-err" role="alert"></p>
+      </form>
+      <button class="btn btn-secondary btn-lg btn-block" id="sos-close">Yopish</button>
+    </div>
+  </dialog>
+
   <div class="toast-region" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
   <script src="depth.js"></script>
+  <script src="info.js"></script>
   <script src="app.js"></script>
   <script src="ui.js"></script>
 </body>

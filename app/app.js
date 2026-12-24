@@ -35,7 +35,7 @@
     });
   }
   function vibrate(p) { if (!settings.vibrate) return; try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
-  var BUSY_LABEL = { read: "Matn oʻqilmoqda…", object: "Buyumlar aniqlanmoqda…", color: "Rang aniqlanmoqda…" };
+  var BUSY_LABEL = { read: "Matn oʻqilmoqda…", object: "Buyumlar aniqlanmoqda…", color: "Rang aniqlanmoqda…", hand: "Qoʻldagi narsa tekshirilmoqda…", light: "Yorugʻlik oʻlchanmoqda…" };
   function setBusy(on, mode) {
     busy = on; busyEl.hidden = !on;
     if (on) busyLabel.textContent = BUSY_LABEL[mode] || "Ishlanmoqda…";
@@ -59,16 +59,30 @@
      OVOZ 1: oldindan yozib olingan ravon oʻzbekcha iboralar (Madina ovozi)
      ===================================================================== */
   var PHRASES = {};
-  fetch("audio/phrases.json").then(function (r) { return r.json(); }).then(function (j) { PHRASES = j; }).catch(function () {});
+  fetch("audio/phrases.json").then(function (r) { return r.json(); }).then(function (j) { Object.assign(PHRASES, j); }).catch(function () {});
+  // Maʼlumotnoma matnlari (ovoz fayllari audio/info/ ichida)
+  var INFO_IDS = {};
+  function loadInfo() {
+    return KZInfo.load().then(function (d) {
+      if (INFO_IDS.ready) return d;
+      function add(id, t) { PHRASES[id] = t; INFO_IDS[id] = 1; }
+      d.meds.forEach(function (m) { add("mn_" + m.id, m.name + "."); add("m_" + m.id, m.text); });
+      d.items.forEach(function (i) { add("i_" + i.cls.replace(/ /g, "_"), i.text); });
+      d.tips.forEach(function (t) { add(t.id, t.text); });
+      INFO_IDS.ready = 1;
+      return d;
+    });
+  }
+  loadInfo().catch(function () {});
   var clipCache = {};
   var queue = [], playing = null, onQueueEnd = null, speakingUntil = 0;
 
   function clip(id) {
-    if (!clipCache[id]) { var a = new Audio("audio/" + id + ".mp3"); a.preload = "auto"; clipCache[id] = a; }
+    if (!clipCache[id]) { var a = new Audio("audio/" + (INFO_IDS[id] ? "info/" : "") + id + ".mp3"); a.preload = "auto"; clipCache[id] = a; }
     return clipCache[id];
   }
   function textOf(ids) {
-    return ids.map(function (id) { return PHRASES[id] || ""; }).join(" ").replace(/\s+/g, " ").replace(/ ([.,!?])/g, "$1").trim();
+    return ids.map(function (id, k) { var t = id.tts || PHRASES[id] || ""; return (/^o_/.test(id) && /^(i_|c_)/.test(ids[k + 1] || "")) || ids[k + 1] === "t_today" && !/\.$/.test(t) ? t + "." : t; }).join(" ").replace(/\s+/g, " ").replace(/ ([.,!?])/g, "$1").trim();
   }
   function stopAll() {
     queue = [];
@@ -83,7 +97,9 @@
       var cb = onQueueEnd; onQueueEnd = null; if (cb) cb();
       return;
     }
-    var id = queue.shift(), a = clip(id);
+    var id = queue.shift();
+    if (id.tts) { playing = null; return speakTTS(id.tts, playNext); }   // navbat ichidagi dinamik matn
+    var a = clip(id);
     playing = a;
     try { a.currentTime = 0; } catch (e) {}
     a.onended = playNext;
@@ -196,10 +212,15 @@
     else if (!silent) play(["load_ocr"], { noRepeat: true });
     return ocrLoading;
   }
+  // Avval sahifani avtomatik boʻlish rejimi (3): qatorlar tushib qolmaydi. Hech narsa chiqmasa — bitta blok rejimi (6)
+  function recognize(img) {
+    function go(mode) { return ocrWorker.setParameters({ tessedit_pageseg_mode: mode }).then(function () { return ocrWorker.recognize(img); }); }
+    return go("3").then(function (r) { return (r.data.text || "").trim().length >= 3 ? r : go("6"); });
+  }
   function readText() {
     return loadOcr(false).then(function () {
       if (!playing) play(["reading"], { noRepeat: true });
-      return ocrWorker.recognize(grab(1800));
+      return recognize(grab(1800));
     }).then(function (r) {
       var lines = (r.data.lines || [])
         .filter(function (l) { return l.confidence > 45 && /[A-Za-zА-яЁёЎўҚқҒғҲҳ]{2,}/.test(l.text); })
@@ -269,7 +290,105 @@
   }
 
   /* =====================================================================
-     4. YOʻLDA YORDAM — yurib ketayotganda toʻsiqlarni aytish
+     4. QOʻLIMDA NIMA? — dori qutisi yoki buyum haqida maʼlumot
+     ===================================================================== */
+  function numIds(n) { return n > 10 && n % 10 ? ["q" + (n - n % 10), "q" + n % 10] : ["q" + n]; }
+  function ordIds(n) { return n > 10 && n % 10 ? ["q" + (n - n % 10), "r" + n % 10] : ["r" + n]; }
+  function medIds(m) { return ["mn_" + m.id, "m_" + m.id]; }
+  function cleanLines(data) {
+    return (data.lines || []).filter(function (l) { return l.confidence > 45 && /[A-Za-zА-яЁёЎўҚқҒғҲҳ]{2,}/.test(l.text); })
+      .map(function (l) { return l.text.trim(); }).join(" ").replace(/\s+/g, " ").trim();
+  }
+  // Oʻqilgan matn va tanilgan buyumlardan javob tuzish (kamerasiz ham sinash mumkin)
+  function handAnswer(raw, clean, held, colors) {
+    var found = KZInfo.match(raw), exp = KZInfo.expiry(raw), medish = found.length || KZInfo.looksLikeMedicine(raw), ids;
+    if (medish) {
+      if (found.length === 1) {
+        ids = [found[0].exact ? "med_found" : "med_maybe"].concat(medIds(found[0].med));
+        if (KZInfo.hasOther(raw)) ids.push("med_combo");
+      } else if (found.length) {
+        ids = ["med_multi"].concat(found.slice(0, 4).map(function (f) { return "mn_" + f.med.id; }));
+      } else ids = ["med_unknown", { tts: clean || raw.replace(/\s+/g, " ").trim() }];
+      if (exp) {
+        var ex = ["exp_pre", "q_2000"].concat(ordIds(exp.year - 2000), ["t_year", "mo" + exp.month]);
+        ids = exp.past ? ["exp_past"].concat(ex, ids) : ids.concat(ex);   // muddati oʻtgan boʻlsa — eng avval shu aytiladi
+      }
+      return ids.concat(found.length ? ["med_note"] : []);
+    }
+    if (held) return ["i_prefix", objId(held.cls)].concat(colors && !/^(cup|bowl|bottle|wine glass)$/.test(held.cls) ? ["c_prefix"].concat(colors) : [], ["i_" + held.cls.replace(/ /g, "_")]);
+    if (clean.length >= 3) return ["i_text", { tts: clean }];
+    return ["i_none"];
+  }
+  function heldObject(preds, W, H) {
+    var best = null, bs = 0;
+    preds.forEach(function (p) {
+      var area = p.bbox[2] * p.bbox[3] / (W * H), cx = (p.bbox[0] + p.bbox[2] / 2) / W, cy = (p.bbox[1] + p.bbox[3] / 2) / H;
+      if (!KZInfo.item(p.class) || area < 0.03) return;
+      var s = p.score * Math.sqrt(area) * (1 - Math.min(0.8, Math.hypot(cx - 0.5, cy - 0.5)));
+      if (s > bs) { bs = s; best = { cls: p.class, bbox: p.bbox }; }
+    });
+    return best;
+  }
+  function meanColor(c, x, y, w, h) {
+    x = Math.max(0, Math.round(x)); y = Math.max(0, Math.round(y));
+    var d = c.getContext("2d").getImageData(x, y, Math.max(1, Math.round(w)), Math.max(1, Math.round(h))).data, r = 0, g = 0, b = 0, n = d.length / 4;
+    for (var i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    return [r / n, g / n, b / n];
+  }
+  function copyCanvas(c) { var k = document.createElement("canvas"); k.width = c.width; k.height = c.height; k.getContext("2d").drawImage(c, 0, 0); return k; }
+  function handInfo() {
+    play(ocrWorker ? ["hand_look"] : ["hand_look", "load_ocr"], { noRepeat: true });
+    var big, small, preds = [], ocr = { text: "", lines: [] }, fails = 0;
+    return loadInfo().catch(function () { throw new Error("load info"); }).then(function () {
+      // Modellar tayyor boʻlgach suratga olamiz: foydalanuvchi buyumni toʻgʻrilab ulguradi
+      return Promise.all([loadCoco(true).catch(function (e) { console.error(e); fails++; }), loadOcr(true).catch(function (e) { console.error(e); fails++; })]);
+    }).then(function () {
+      if (fails === 2) throw new Error("load models");
+      big = copyCanvas(grab(1800)); small = copyCanvas(grab(640));
+      return cocoModel ? cocoModel.detect(small, 15, 0.45).then(function (p) { preds = p; }) : null;
+    }).then(function () {
+      return ocrWorker ? recognize(big).then(function (r) { ocr = r.data; }) : null;
+    }).then(function () {
+      var held = heldObject(preds, small.width, small.height), colors = null;
+      if (held) { var b = held.bbox, m = meanColor(small, b[0] + b[2] * 0.35, b[1] + b[3] * 0.35, b[2] * 0.3, b[3] * 0.3); colors = colorIds(m[0], m[1], m[2]); }
+      var ids = handAnswer(ocr.text || "", cleanLines(ocr), held, colors);
+      vibrate(ids[0] === "i_none" ? 40 : [80, 50, 80]);
+      play(ids, ids[0] === "i_none" ? { kind: null } : {});
+    });
+  }
+
+  /* ================= 5. Yorugʻlik, soat, maslahat ================= */
+  function lightIds(px, W, H) {
+    var l = 0, r = 0, t = 0, nl = 0, nr = 0, third = W / 3;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var i = (y * W + x) * 4, v = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+      t += v; if (x < third) { l += v; nl++; } else if (x >= 2 * third) { r += v; nr++; }
+    }
+    t /= W * H; l /= nl; r /= nr;
+    var ids = [t < 35 ? "l_dark" : t < 90 ? "l_dim" : "l_bright"];
+    if (Math.abs(l - r) > 25 && Math.max(l, r) > 1.4 * Math.min(l, r)) ids.push(l > r ? "l_left" : "l_right");
+    return ids;
+  }
+  function detectLight() {
+    var c = grab(120), d = c.getContext("2d").getImageData(0, 0, c.width, c.height);
+    vibrate(40); play(lightIds(d.data, c.width, c.height), { kind: null });
+    return Promise.resolve();
+  }
+  function timeIds(d) {
+    var ids = ["t_now"].concat(numIds(d.getHours()));
+    if (d.getMinutes()) ids = ids.concat(numIds(d.getMinutes()), ["t_min"]);
+    return ids.concat(["t_today", "wd" + d.getDay()], ordIds(d.getDate()), ["mo" + (d.getMonth() + 1)]);
+  }
+  function sayTime() { play(timeIds(new Date()), { kind: null }); return textOf(last.ids); }
+  function sayTip() {
+    return loadInfo().then(function (d) {
+      var i = (+store("kz-tip") || 0) % d.tips.length; store("kz-tip", String(i + 1));
+      play([d.tips[i].id], { kind: null }); return d.tips[i];
+    }, function () { play(["no_data"], { kind: null }); });
+  }
+
+  /* =====================================================================
+     6. YOʻLDA YORDAM — yurib ketayotganda toʻsiqlarni aytish
      ===================================================================== */
   // Taxminiy haqiqiy balandlik (metr) — masofani hisoblash uchun
   var HEIGHT = { person: 1.65, bicycle: 1.0, car: 1.5, motorcycle: 1.1, bus: 3.0, truck: 3.0, train: 3.5,
@@ -511,13 +630,13 @@
       play(["load_fail"], { kind: null }); emit({ type: "error", reason: "load" });
     } else { play(["error"], { kind: null }); emit({ type: "error", reason: "other" }); }
   }
-  var MODES = { read: readText, object: describeObjects, color: detectColor };
+  var MODES = { read: readText, object: describeObjects, color: detectColor, hand: handInfo, light: detectLight };
   function run(mode) {
-    if (busy) return;
+    if (busy) return Promise.resolve();
     if (nav.on) navStop(true);
     currentKind = mode;
     setBusy(true, mode);
-    startCamera().then(function () { return MODES[mode](); }).catch(handleError).then(function () { setBusy(false); });
+    return startCamera().then(function () { return MODES[mode](); }).catch(handleError).then(function () { setBusy(false); });
   }
   document.querySelectorAll(".act[data-mode]").forEach(function (b) {
     b.addEventListener("click", function () { run(b.getAttribute("data-mode")); });
@@ -537,7 +656,16 @@
   /* ===================== Ovozli buyruqlar ===================== */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
   function handleCommand(t) {
+    var raw = t;
     t = t.toLowerCase().replace(/[ʻʼ‘’`']/g, "");
+    if (/(tez yordam|тез ёрдам|shoshilinch|шошилинч|qongiroq|қўнғироқ)/.test(t)) { emit({ type: "sos" }); return play(["sos_open"], { noRepeat: true }); }
+    // Dori nomi aytilsa — toʻgʻridan-toʻgʻri maʼlumot beramiz
+    var asked = KZInfo.match(raw, { suffix: true });
+    if (asked.length) return play((asked[0].exact ? [] : ["med_maybe"]).concat(medIds(asked[0].med), ["med_note"]), { kind: "hand" });
+    if (/(soat|соат|vaqt|вақт|sana|сана|bugun|бугун)/.test(t)) return sayTime();
+    if (/(yorug|ёруғ|ёруг|chiroq|чироқ)/.test(t)) return run("light");
+    if (/(maslahat|маслаҳат|маслахат)/.test(t)) return sayTip();
+    if (/(dori|дори|qolim|қўлим|кулим|ushla|ушла)/.test(t)) return run("hand");
     if (/(yol|йўл|йул|yur|юр|toxta|тўхта|navig)/.test(t)) return nav.on ? navStop() : navStart();
     if (/(oqi|ўқи|уқи|matn|матн)/.test(t)) return run("read");
     if (/(rang|ранг)/.test(t)) return run("color");
@@ -572,15 +700,18 @@
   }
 
   // Sinov uchun
-  window.__kz = { uzForTurkish: uzForTurkish, colorIds: colorIds, estimateMeters: estimateMeters, nav: nav };
+  window.__kz = { uzForTurkish: uzForTurkish, colorIds: colorIds, estimateMeters: estimateMeters, nav: nav,
+    handAnswer: handAnswer, heldObject: heldObject, timeIds: timeIds, lightIds: lightIds, textOf: textOf, command: handleCommand };
 
   /* UI qatlami (ui.js) uchun ochiq interfeys */
   window.KZApp = {
     play: function (ids, opts) { play(ids, Object.assign({ noRepeat: true }, opts || {})); },
     stopAll: stopAll,
+    sayTime: sayTime, sayTip: sayTip, loadInfo: loadInfo,
     speakText: function (t) { sayText(t, null); },
     run: run,
     toggleNav: function () { nav.on ? navStop() : navStart(); },
+    isBusy: function () { return busy; },
     isNavOn: function () { return nav.on; },
     on: function (fn) { listeners.push(fn); },
     setSettings: function (s) { Object.assign(settings, s); },
@@ -588,6 +719,14 @@
     preload: {
       object: function () { return loadCoco(true); },
       read: function () { return loadOcr(true); },
+      info: function () {
+        return loadInfo().then(function () {
+          var ids = Object.keys(INFO_IDS).filter(function (k) { return k !== "ready"; });
+          // 6 tadan parallel yuklaymiz (service worker keshga oladi)
+          function next() { var id = ids.pop(); return id ? fetch("audio/info/" + id + ".mp3").then(function (r) { if (!r.ok) throw new Error("load " + id); return r.arrayBuffer(); }).then(next) : null; }
+          return Promise.all([1, 2, 3, 4, 5, 6].map(next));
+        });
+      },
       depth: function () { return window.KZDepth ? KZDepth.load().then(function () { depthOk = true; }) : Promise.reject(new Error("load depth")); }
     }
   };
