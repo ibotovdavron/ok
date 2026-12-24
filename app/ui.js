@@ -67,7 +67,7 @@
   }, { passive: true });
 
   /* ============================ Sozlamalar ============================ */
-  var DEF = { theme: "system", textScale: "1", rate: 1, vibrate: true, history: true };
+  var DEF = { theme: "system", textScale: "1", rate: 1, vibrate: true, history: true, voice: false };
   var S = Object.assign({}, DEF, load("kz-settings", {}));
   var RATE_LABEL = function (r) { return r < 0.85 ? "Sekin" : r > 1.15 ? "Tez" : "Oddiy"; };
   function applySettings() {
@@ -97,6 +97,33 @@
   var hist = $("#set-history"); hist.checked = !!S.history;
   hist.addEventListener("change", function () { S.history = hist.checked; persist(); toast(hist.checked ? "Tarix saqlanadi" : "Tarix endi saqlanmaydi", "success"); });
 
+  var voiceSw = $("#set-voice"); voiceSw.checked = !!S.voice;
+  voiceSw.addEventListener("change", function () { App.setHands(voiceSw.checked); });
+  var pill = $("#voice-pill"), pillText = $("#voice-pill-text"), pillTimer;
+  function paintVoice(ev) {
+    clearTimeout(pillTimer);
+    pill.hidden = ev.state !== "on" && !ev.heard;
+    pill.classList.toggle("is-heard", !!ev.heard);
+    pillText.textContent = ev.heard ? "“" + ev.heard.slice(0, 40) + "”" : "Tinglayapman";
+    if (ev.heard) pillTimer = setTimeout(function () { if (ev.state === "on") { pill.classList.remove("is-heard"); pillText.textContent = "Tinglayapman"; } else pill.hidden = true; }, 1800);
+  }
+  // Ovoz bilan sozlash buyruqlari
+  function uiCommand(c) {
+    function radio(name, v) { S[name === "ts" ? "textScale" : name] = v; $$('input[name="' + name + '"]').forEach(function (r) { r.checked = r.value === v; }); persist(); }
+    if (c.cmd === "rate") {
+      S.rate = Math.max(0.7, Math.min(1.4, Math.round((+S.rate + c.by * 0.15) * 100) / 100)); rate.value = S.rate; paintRate(); persist();
+      App.play([c.by > 0 ? "v_faster" : "v_slower"]);
+    } else if (c.cmd === "size") {
+      var steps = ["1", "1.15", "1.3"], i = Math.max(0, Math.min(2, steps.indexOf(String(S.textScale)) + c.by));
+      radio("ts", steps[i]); App.play([c.by > 0 ? "v_bigger" : "v_smaller"]);
+    } else if (c.cmd === "theme") { radio("theme", c.theme); App.play(["v_th_" + c.theme]); }
+    else if (c.cmd === "back") { if (current !== "home") { window.history.back(); } App.vibrate(40); }
+    else if (c.cmd === "callContact") {
+      if (!S.contact) { openSos(); App.play(["v_nocontact"]); return; }
+      App.play(["v_calling"], { onend: function () { location.href = "tel:" + S.contact; } });
+    } else App.vibrate(40);      // “yop”: oynalar allaqachon yopildi
+  }
+
   function bindRadios(name, key) {
     $$('input[name="' + name + '"]').forEach(function (r) {
       r.checked = String(S[key]) === r.value;
@@ -120,6 +147,11 @@
   var filter = "all";
   App.on(function (ev) {
     if (ev.type === "sos") return openSos();
+    if (ev.type === "command") { if (!ob.hidden) finishOnboarding(); $$("dialog[open]").forEach(function (d) { d.close(); }); return; }
+    if (ev.type === "go") { location.hash = ev.view === "home" ? "#/" : "#/" + ev.view; return; }
+    if (ev.type === "ui") return uiCommand(ev.cmd);
+    if (ev.type === "voice") return paintVoice(ev);
+    if (ev.type === "voice-setting") { S.voice = ev.on; voiceSw.checked = ev.on; persist(); return; }
     if (ev.type === "toast") return toast(ev.text, ev.tone);
     if (ev.type === "error" && ev.reason === "load") return toast("SI modelini yuklab boʻlmadi. Internetni tekshiring.", "danger", { label: "Sozlamalar", run: function () { location.hash = "#/settings"; } });
     if (ev.type !== "result" || !S.history || !KIND[ev.kind]) return;
@@ -398,6 +430,7 @@
   route();
   var welcomed = false; try { welcomed = !!localStorage.getItem("kz-welcomed"); } catch (e) {}
   if (!welcomed) openOnboarding();
+  if (S.voice) App.setHands(true, true);      // oldin yoqilgan boʻlsa — ilova ochilishi bilan tinglaydi
 
   window.KZUI = { toast: toast, route: route, history: function () { return history; } };
 })();

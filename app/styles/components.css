@@ -9,6 +9,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;   /* bosib turish — ovozli buyruq; nusxa olish tugmasi bor */
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -21,6 +22,7 @@ body {
 h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); letter-spacing: var(--tracking-tight); line-height: var(--lh-tight); font-weight: var(--fw-bold); }
 p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
+input { -webkit-user-select: text; user-select: text; }
 button { cursor: pointer; }
 a { color: var(--brand); text-underline-offset: 3px; }
 :focus { outline: none; }
@@ -332,6 +334,22 @@ button.list-item:active, a.list-item:active { background: var(--surface-2); }
 .sheet-title { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
 .sheet-text { color: var(--text-muted); margin-top: var(--sp-2); }
 .sheet-actions { display: grid; gap: var(--sp-2); margin-top: var(--sp-6); }
+
+/* =====================================================================
+   Ovoz holati: tinglayapti / nima eshitildi
+   ===================================================================== */
+.voice-pill {
+  position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--topbar-h) + env(safe-area-inset-top) + var(--sp-2)); z-index: var(--z-toast);
+  display: flex; align-items: center; gap: var(--sp-2); max-width: calc(100vw - 2 * var(--gutter)); min-height: 40px; padding: 0 var(--sp-4);
+  border-radius: var(--r-full); background: var(--brand-fill); color: var(--text-on-brand); font-size: var(--fs-sm); font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-2); pointer-events: none; animation: fade-in var(--dur-base) var(--ease-out);
+}
+#voice-pill-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.voice-bars { display: flex; align-items: center; gap: 3px; height: 18px; }
+.voice-bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(0.35); animation: voice-bar 0.9s var(--ease-in-out) infinite alternate; }
+.voice-bars i:nth-child(2) { animation-delay: 0.2s; } .voice-bars i:nth-child(3) { animation-delay: 0.4s; }
+.voice-pill.is-heard .voice-bars { display: none; }
+@keyframes voice-bar { to { transform: scaleY(1); } }
 
 /* =====================================================================
    Bildirishnoma (toast)

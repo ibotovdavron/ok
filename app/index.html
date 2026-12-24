@@ -68,7 +68,7 @@
         <div class="ob-copy">
           <p class="t-overline">Maxfiylik va xavfsizlik</p>
           <h1 id="ob-title-3" class="t-display">Rasmlar telefoningizdan chiqmaydi</h1>
-          <p class="t-body-lg t-muted">Hammasi qurilmaning oʻzida ishlaydi. Ilova hassa va hamrohni almashtirmaydi — u qoʻshimcha koʻz.</p>
+          <p class="t-body-lg t-muted">Kamera tasviri qurilmaning oʻzida qayta ishlanadi. Ovozli buyruqni esa brauzerning nutq xizmati matnga aylantiradi. Ilova hassa va hamrohni almashtirmaydi — u qoʻshimcha koʻz.</p>
           <div id="ob-cam-status" class="banner banner-danger" hidden role="alert">
             <svg class="icon"><use href="icons/sprite.svg#i-camera-off"/></svg>
             <div><p class="banner-title">Kameraga ruxsat berilmadi</p><p class="banner-text">Brauzer sozlamalarida kameraga ruxsat bering. Hozircha davom etishingiz mumkin.</p></div>
@@ -277,6 +277,13 @@
               <div class="slider-scale" aria-hidden="true"><span>Sekin</span><span>Oddiy</span><span>Tez</span></div>
             </li>
             <li>
+              <label class="list-item" for="set-voice">
+                <span class="list-icon"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#i-mic"/></svg></span>
+                <span class="list-body"><span class="list-title">Ovozli boshqaruv</span><span class="list-sub" style="display:block">Tugmasiz, doim tinglaydi. Internet kerak: ovozingiz matnga aylantirish uchun brauzer xizmatiga (masalan, Google) yuboriladi</span></span>
+                <input class="switch" type="checkbox" role="switch" id="set-voice">
+              </label>
+            </li>
+            <li>
               <label class="list-item" for="set-vibrate">
                 <span class="list-icon tone-signal"><svg class="icon"><use href="icons/sprite.svg#i-vibrate"/></svg></span>
                 <span class="list-body"><span class="list-title">Tebranish</span><span class="list-sub" style="display:block">Natija va toʻsiqlarda tebranadi</span></span>
@@ -362,7 +369,7 @@
               <span class="list-trail"><svg class="icon icon-sm"><use href="icons/sprite.svg#i-external"/></svg></span>
             </a></li>
           </ul>
-          <p class="t-micro settings-foot">KoʻzMadad AI · versiya 2.1</p>
+          <p class="t-micro settings-foot">KoʻzMadad AI · versiya 2.2</p>
         </div>
       </section>
 
@@ -405,7 +412,7 @@
 
           <div class="section-head"><h2 class="t-overline">Ovozli buyruqlar</h2></div>
           <div class="card card-pad">
-            <p class="t-caption">“Ovozli buyruq” tugmasini bosing va ayting:</p>
+            <p class="t-caption">Ekranning istalgan joyini bosib turing yoki “Ovozli buyruq” tugmasini bosing, soʻng ayting:</p>
             <ul class="command-list">
               <li><span class="chip chip-brand">“Yoʻl”</span><span>yoʻlda yordamni yoqadi yoki oʻchiradi</span></li>
               <li><span class="chip chip-brand">“Dori”</span><span>qoʻlingizdagi narsani tekshiradi</span></li>
@@ -417,6 +424,11 @@
               <li><span class="chip chip-brand">“Oʻqi”</span><span>matnni oʻqiydi</span></li>
               <li><span class="chip chip-brand">“Bu nima”</span><span>buyumlarni aytadi</span></li>
               <li><span class="chip chip-brand">“Rang”</span><span>rangni aytadi</span></li>
+              <li><span class="chip chip-brand">“Doim tingla”</span><span>tugmasiz boshqaruvni yoqadi, “Tinglashni oʻchir” — oʻchiradi</span></li>
+              <li><span class="chip chip-brand">“Buyruqlar”</span><span>hamma buyruqlarni ovozda aytadi</span></li>
+              <li><span class="chip chip-brand">“Jim”</span><span>gapirishni toʻxtatadi</span></li>
+              <li><span class="chip chip-brand">“Tezroq”</span><span>yoki “sekinroq” — nutq tezligi</span></li>
+              <li><span class="chip chip-brand">“Tarix”</span><span>yoki “sozlamalar”, “foydali”, “bosh sahifa” — boʻlimni ochadi</span></li>
               <li><span class="chip chip-brand">“Takrorla”</span><span>soʻnggi javobni qayta aytadi</span></li>
             </ul>
           </div>
@@ -481,10 +493,13 @@
     </div>
   </dialog>
 
+  <div class="voice-pill" id="voice-pill" aria-hidden="true" hidden><span class="voice-bars"><i></i><i></i><i></i></span><span id="voice-pill-text">Tinglayapman</span></div>
+
   <div class="toast-region" id="toasts" aria-live="polite" aria-atomic="false"></div>
 
   <script src="depth.js"></script>
   <script src="info.js"></script>
+  <script src="voice.js"></script>
   <script src="app.js"></script>
   <script src="ui.js"></script>
 </body>

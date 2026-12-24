@@ -84,7 +84,11 @@
   function textOf(ids) {
     return ids.map(function (id, k) { var t = id.tts || PHRASES[id] || ""; return (/^o_/.test(id) && /^(i_|c_)/.test(ids[k + 1] || "")) || ids[k + 1] === "t_today" && !/\.$/.test(t) ? t + "." : t; }).join(" ").replace(/\s+/g, " ").replace(/ ([.,!?])/g, "$1").trim();
   }
+  // Navbat raqami: bekor qilingan ovozning kechikkan “tugadi” hodisasi yangi navbatga aralashmasin
+  var gen = 0, speaking = false;
+  function setSpeaking(on) { if (speaking === on) return; speaking = on; if (on) listenStop(); voiceSync(); }   // oʻz ovozimiz hech qachon buyruq boʻlib tushmasin
   function stopAll() {
+    gen++; speaking = false;
     queue = [];
     if (playing) { playing.pause(); playing.onended = playing.onerror = null; playing = null; }
     if (synth) synth.cancel();
@@ -93,20 +97,21 @@
   }
   function playNext() {
     if (!queue.length) {
-      playing = null; speakingUntil = 0;
+      playing = null; speakingUntil = 0; setSpeaking(false);
       var cb = onQueueEnd; onQueueEnd = null; if (cb) cb();
       return;
     }
-    var id = queue.shift();
-    if (id.tts) { playing = null; return speakTTS(id.tts, playNext); }   // navbat ichidagi dinamik matn
+    var id = queue.shift(), g = gen;
+    function next() { if (g === gen) { g = -1; playNext(); } }
+    if (id.tts) { playing = null; return speakTTS(id.tts, next); }   // navbat ichidagi dinamik matn
     var a = clip(id);
     playing = a;
     try { a.currentTime = 0; } catch (e) {}
-    a.onended = playNext;
+    a.onended = next;
     a.playbackRate = settings.rate;
-    a.onerror = function () { speakTTS(PHRASES[id] || "", playNext); };
+    a.onerror = function () { if (g === gen) speakTTS(PHRASES[id] || "", next); };
     var p = a.play();
-    if (p && p.catch) p.catch(function () { speakTTS(PHRASES[id] || "", playNext); });
+    if (p && p.catch) p.catch(function () { if (g === gen) speakTTS(PHRASES[id] || "", next); });
   }
   // ids — iboralar roʻyxati; opts.text — ekranga chiqadigan matn; opts.onend — tugaganda
   function play(ids, opts) {
@@ -117,6 +122,7 @@
     if (!opts.noRepeat) last = { ids: ids.slice(), text: text };
     queue = ids.slice(); onQueueEnd = opts.onend || null;
     speakingUntil = Date.now() + 60000;
+    setSpeaking(true);
     playNext();
   }
   // oldindan yuklab qoʻyish
@@ -167,7 +173,8 @@
   function sayText(text, kind) {
     stopAll(); show(text, kind === undefined ? currentKind : kind); last = { ids: null, text: text };
     speakingUntil = Date.now() + 60000;
-    speakTTS(text, function () { speakingUntil = 0; });
+    var g = gen; setSpeaking(true);
+    speakTTS(text, function () { if (g === gen) { speakingUntil = 0; setSpeaking(false); } });
   }
   function repeat() { if (last.ids) play(last.ids, { text: last.text, replay: true }); else sayText(last.text, null); }
 
@@ -583,7 +590,7 @@
     navBtn.querySelector(".nav-lbl").textContent = "Toʻxtatish";
     navSub.textContent = "Tayyorlanmoqda…";
     navBadge.hidden = false; currentKind = "nav";
-    document.body.classList.add("is-nav");
+    document.body.classList.add("is-nav"); voiceSync();
     document.querySelectorAll(".act[data-mode]").forEach(function (b) { b.disabled = true; });
     vibrate([100, 60, 100]);
     if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { nav.wake = w; }).catch(function () {});
@@ -607,7 +614,7 @@
     overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
     document.querySelectorAll(".act[data-mode]").forEach(function (b) { b.disabled = false; });
     if (nav.wake) { nav.wake.release().catch(function () {}); nav.wake = null; }
-    if (!silent) { vibrate(100); play(["nav_off"], { noRepeat: true }); }
+    if (!silent) { vibrate(100); play(["nav_off"], { noRepeat: true }); } else voiceSync();
   }
   navBtn.addEventListener("click", function () { nav.on ? navStop() : navStart(); });
   document.addEventListener("visibilitychange", function () {
@@ -654,46 +661,135 @@
   });
 
   /* ===================== Ovozli buyruqlar ===================== */
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null;
-  function handleCommand(t) {
-    var raw = t;
-    t = t.toLowerCase().replace(/[ʻʼ‘’`']/g, "");
-    if (/(tez yordam|тез ёрдам|shoshilinch|шошилинч|qongiroq|қўнғироқ)/.test(t)) { emit({ type: "sos" }); return play(["sos_open"], { noRepeat: true }); }
-    // Dori nomi aytilsa — toʻgʻridan-toʻgʻri maʼlumot beramiz
-    var asked = KZInfo.match(raw, { suffix: true });
-    if (asked.length) return play((asked[0].exact ? [] : ["med_maybe"]).concat(medIds(asked[0].med), ["med_note"]), { kind: "hand" });
-    if (/(soat|соат|vaqt|вақт|sana|сана|bugun|бугун)/.test(t)) return sayTime();
-    if (/(yorug|ёруғ|ёруг|chiroq|чироқ)/.test(t)) return run("light");
-    if (/(maslahat|маслаҳат|маслахат)/.test(t)) return sayTip();
-    if (/(dori|дори|qolim|қўлим|кулим|ushla|ушла)/.test(t)) return run("hand");
-    if (/(yol|йўл|йул|yur|юр|toxta|тўхта|navig)/.test(t)) return nav.on ? navStop() : navStart();
-    if (/(oqi|ўқи|уқи|matn|матн)/.test(t)) return run("read");
-    if (/(rang|ранг)/.test(t)) return run("color");
-    if (/(nima|нима|kim|ким|oldim|олдим)/.test(t)) return run("object");
-    if (/(takror|такрор|qayta|қайта)/.test(t)) return repeat();
-    if (/(yordam|ёрдам)/.test(t)) return play(["help"], { noRepeat: true });
-    play(["not_understood"], { noRepeat: true });
-  }
+  // Ikki usul: bir martalik (mikrofon tugmasi yoki ekranni bosib turish) va doimiy tinglash.
+  // Ilova gapirayotganda tinglanmaydi — aks holda oʻz ovozini buyruq deb oʻylaydi.
+  // “Yoʻlda yordam” paytida doimiy tinglash toʻxtaydi: ogohlantirishlar eng muhimi.
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var vc = { rec: null, hands: false, lang: "uz-UZ", timer: null, netFails: 0, lastText: "", lastAt: 0, needTap: false };
   var micSub = document.getElementById("mic-sub"), micSubDefault = micSub.textContent;
+  function findMed(t) { var r = KZInfo.match(t, { suffix: true }); return r.length ? r[0] : null; }
+  function voicePaint(state, heard) {
+    micBtn.setAttribute("aria-pressed", vc.hands || state === "on" ? "true" : "false");
+    micSub.textContent = state === "on" ? "Tinglanmoqda…" : vc.hands ? "Doimiy tinglash yoniq" : micSubDefault;
+    emit({ type: "voice", state: state, hands: vc.hands, heard: heard });
+  }
+  function executeCommand(t, quiet) {
+    var c = KZVoice.parse(t, findMed);
+    if (!c) { if (!quiet) play(["v_unknown"], { noRepeat: true }); return false; }
+    emit({ type: "command", cmd: c.cmd });
+    switch (c.cmd) {
+      case "voiceOn": setHands(true); break;
+      case "voiceOff": setHands(false); break;
+      case "nav": case "navOff":
+        if (nav.on) navStop(); else if (c.cmd === "nav") { emit({ type: "go", view: "home" }); navStart(); }
+        break;
+      case "stop": if (nav.on) navStop(); else { stopAll(); vibrate(40); voiceSync(); } break;
+      case "commands": play(["v_commands"], { noRepeat: true }); break;
+      case "med": play((c.med.exact ? [] : ["med_maybe"]).concat(medIds(c.med.med), ["med_note"]), { kind: "hand" }); break;
+      case "sos": emit({ type: "sos" }); play(["sos_open"], { noRepeat: true }); break;
+      case "go": emit({ type: "go", view: c.view }); play(c.view === "help" ? ["v_go_help", "help"] : ["v_go_" + c.view], { noRepeat: true }); break;
+      case "repeat": repeat(); break;
+      case "time": sayTime(); break;
+      case "tip": sayTip(); break;
+      case "light": run("light"); break;
+      case "run": emit({ type: "go", view: "home" }); run(c.mode); break;
+      default: emit({ type: "ui", cmd: c });      // rate, size, theme, close, back, callContact — ui.js
+    }
+    return true;
+  }
+  function handleCommand(t) { return executeCommand(t, false); }
+
+  function listenStop() { if (vc.rec) { var r = vc.rec; vc.rec = null; r.onend = r.onresult = r.onerror = r.onstart = null; try { r.abort(); } catch (e) {} } }
+  function listen(once) {
+    if (!SR) { play(["no_sr"], { noRepeat: true }); return; }
+    if (vc.rec) return;
+    var r = new SR(), got = false, err = null;
+    vc.rec = r;
+    r.lang = vc.lang; r.interimResults = false; r.maxAlternatives = 3; r.continuous = !once;
+    r.onstart = function () { if (once) { vibrate(40); show("Gapiring…"); } voicePaint("on"); };
+    r.onresult = function (e) {
+      var res = e.results[e.resultIndex || 0]; if (res.isFinal === false) return;
+      got = true; vc.netFails = 0;
+      var alts = []; for (var i = 0; i < res.length; i++) alts.push(res[i].transcript);
+      var now = Date.now();
+      if (!once && alts[0] === vc.lastText && now - vc.lastAt < 1500) return;      // Android baʼzan bir natijani ikki marta beradi
+      vc.lastText = alts[0]; vc.lastAt = now;
+      // Tushunilgan birinchi variantni olamiz
+      var pick = alts.filter(function (a) { return KZVoice.parse(a, findMed); })[0];
+      // Doimiy tinglashda uzun gap — odatda suhbat, buyruq emas
+      if (!once && (!pick || KZVoice.norm(pick).split(" ").length > 6)) return voicePaint("on", alts[0]);
+      listenStop(); voicePaint("off", pick || alts[0]);
+      executeCommand(pick || alts[0], false);
+      voiceSync();
+    };
+    r.onerror = function (e) { err = e.error; };
+    r.onend = function () {
+      if (vc.rec !== r) return;
+      vc.rec = null; voicePaint("off");
+      if (err === "not-allowed" || err === "service-not-allowed") {
+        if (vc.auto) { vc.auto = false; vc.needTap = true; return; }      // brauzer teginishni kutmoqda
+        if (vc.hands) { vc.hands = false; emit({ type: "voice-setting", on: false }); voicePaint("off"); }
+        return play(["mic_denied"], { noRepeat: true });
+      }
+      if (err === "language-not-supported") {
+        if (vc.lang === "uz-UZ") { vc.lang = "tr-TR"; return listen(once); }    // yaqin til: buyruqlar qisman tushuniladi
+        if (vc.hands) { vc.hands = false; emit({ type: "voice-setting", on: false }); }
+        return play(["v_lang"], { noRepeat: true });
+      }
+      if (err === "network") {
+        vc.netFails++;
+        if (once || vc.netFails === 1) play(["v_net"], { noRepeat: true });
+        return;                                                             // “online” hodisasi yoki 30 soniyadan keyin qayta
+      }
+      if (once && !got && err !== "aborted") return play(["no_speech"], { noRepeat: true });
+      vc.auto = false;
+      voiceSync();
+    };
+    try { r.start(); } catch (e) { vc.rec = null; voiceSync(1500); }
+  }
+  // Doimiy tinglashni holatga moslash
+  function voiceSync(delay) {
+    clearTimeout(vc.timer);
+    if (!vc.hands) return;
+    if (speaking || nav.on || document.hidden) { listenStop(); voicePaint(nav.on ? "nav" : "off"); return; }
+    if (vc.rec || vc.needTap) return;
+    vc.timer = setTimeout(function () {
+      if (vc.hands && !speaking && !nav.on && !document.hidden && !busy) listen(false);
+      else if (vc.hands && busy) voiceSync(700);
+    }, delay || (vc.netFails ? 30000 : 400));
+  }
+  function setHands(on, silent) {
+    if (on && !SR) { emit({ type: "voice-setting", on: false }); return play(["no_sr"], { noRepeat: true }); }
+    vc.hands = on; vc.netFails = 0; vc.needTap = false; vc.auto = !!silent;
+    listenStop();
+    emit({ type: "voice-setting", on: on });
+    voicePaint("off");
+    if (silent) voiceSync(); else play([on ? "vc_on" : "vc_off"], { noRepeat: true });
+  }
+  // Bir martalik buyruq: gapirayotgan boʻlsa — jim boʻlib tinglaydi
+  function askOnce() { stopAll(); listenStop(); clearTimeout(vc.timer); listen(true); }
+
   micBtn.addEventListener("click", function () {
-    if (!SR) return play(["no_sr"], { noRepeat: true });
-    if (rec) { rec.stop(); return; }
-    stopAll();
-    rec = new SR();
-    rec.lang = "uz-UZ"; rec.interimResults = false; rec.maxAlternatives = 3;
-    rec.onstart = function () { micBtn.setAttribute("aria-pressed", "true"); micSub.textContent = "Tinglanmoqda…"; vibrate(40); show("Gapiring…"); };
-    rec.onresult = function (e) {
-      var alts = e.results[0], all = [];
-      for (var i = 0; i < alts.length; i++) all.push(alts[i].transcript);
-      handleCommand(all.join(" "));
-    };
-    rec.onerror = function (e) {
-      if (e.error === "not-allowed") play(["mic_denied"]);
-      else if (e.error === "no-speech") play(["no_speech"]);
-    };
-    rec.onend = function () { micBtn.setAttribute("aria-pressed", "false"); micSub.textContent = micSubDefault; rec = null; };
-    rec.start();
+    if (vc.hands && !speaking && !nav.on) return setHands(false);
+    if (vc.rec) { listenStop(); voicePaint("off"); return; }
+    askOnce();
   });
+  document.addEventListener("visibilitychange", function () { voiceSync(); });
+  window.addEventListener("online", function () { vc.netFails = 0; voiceSync(); });
+  document.addEventListener("pointerup", function () { if (vc.needTap) { vc.needTap = false; voiceSync(); } });
+
+  // Ekranning istalgan joyini bosib turish — buyruq berish (tugmani izlash shart emas)
+  var hold = null, swallow = false;
+  function holdCancel() { if (hold) { clearTimeout(hold.t); hold = null; } }
+  document.addEventListener("pointerdown", function (e) {
+    swallow = false; holdCancel();
+    if (!e.isPrimary || e.button > 0 || e.target.closest("input, textarea, select, a[href^='tel:']") || (nav.on && e.target.closest("#btn-nav"))) return;
+    hold = { x: e.clientX, y: e.clientY, t: setTimeout(function () { hold = null; swallow = true; vibrate(60); askOnce(); }, 650) };
+  });
+  document.addEventListener("pointermove", function (e) { if (hold && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 14) holdCancel(); });
+  ["pointerup", "pointercancel", "scroll"].forEach(function (n) { document.addEventListener(n, holdCancel, true); });
+  document.addEventListener("click", function (e) { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("contextmenu", function (e) { if (swallow || hold) e.preventDefault(); });
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
@@ -701,16 +797,17 @@
 
   // Sinov uchun
   window.__kz = { uzForTurkish: uzForTurkish, colorIds: colorIds, estimateMeters: estimateMeters, nav: nav,
-    handAnswer: handAnswer, heldObject: heldObject, timeIds: timeIds, lightIds: lightIds, textOf: textOf, command: handleCommand };
+    handAnswer: handAnswer, heldObject: heldObject, timeIds: timeIds, lightIds: lightIds, textOf: textOf, command: handleCommand, vc: vc, isSpeaking: function () { return speaking; } };
 
   /* UI qatlami (ui.js) uchun ochiq interfeys */
   window.KZApp = {
     play: function (ids, opts) { play(ids, Object.assign({ noRepeat: true }, opts || {})); },
-    stopAll: stopAll,
+    stopAll: function () { stopAll(); voiceSync(); },
     sayTime: sayTime, sayTip: sayTip, loadInfo: loadInfo,
     speakText: function (t) { sayText(t, null); },
     run: run,
     toggleNav: function () { nav.on ? navStop() : navStart(); },
+    setHands: setHands,
     isBusy: function () { return busy; },
     isNavOn: function () { return nav.on; },
     on: function (fn) { listeners.push(fn); },

@@ -1,10 +1,10 @@
 /* KoʻzMadad AI — oflayn kesh */
-var VERSION = "kozmadad-v5";
+var VERSION = "kozmadad-v6";
 // SI modellari alohida keshda: ilova yangilanganda qayta yuklab olinmaydi
 var LIB_CACHE = "kozmadad-lib-v1";
 // Maʼlumotnoma ovozlari. Matn yoki ovoz oʻzgarsa, raqamini oshiring
 var INFO_CACHE = "kozmadad-info-v1";
-var SHELL = ["./", "index.html", "styles/tokens.css", "styles/components.css", "styles/app.css", "app.js", "ui.js", "depth.js", "info.js", "data/info.json",
+var SHELL = ["./", "index.html", "styles/tokens.css", "styles/components.css", "styles/app.css", "app.js", "ui.js", "depth.js", "info.js", "voice.js", "data/info.json",
   "design-system.html", "manifest.webmanifest", "icons/sprite.svg", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", function (e) {

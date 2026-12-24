@@ -41,6 +41,10 @@ Oʻrnatish: telefonda havolani Chrome'da oching → menyu → **“Bosh ekranga 
 - Maʼlumotlar: `app/data/info.json`, ovozlar: `app/audio/info/`, tanish mantigʻi: `app/info.js`. Testlar: `node --test tests/info.test.js`.
 - Dori matnlari umumiy maʼlumot; ommaviy ishlatishdan oldin shifokor yoki farmatsevt tekshirishi kerak.
 
+## Ovozli boshqaruv
+
+Ekranni bosib turish yoki mikrofon tugmasi — bir martalik buyruq; “doim tingla” — tugmasiz boshqaruv (Sozlamalarda ham bor). Buyruqlar `app/voice.js` da, testlar: `node --test tests/*.test.js`. Nutqni brauzer xizmati taniydi (internet kerak). Ilova gapirganda va “Yoʻlda yordam” paytida doimiy tinglash toʻxtaydi.
+
 ## Dizayn tizimi
 
 Ilova yagona dizayn tizimi ustida qurilgan:
